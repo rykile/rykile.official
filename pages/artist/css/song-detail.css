@@ -1,338 +1,621 @@
-"use strict";
+/* ========================================
+   RYK!LE — Shared Song Detail Styles
+   Ivory / Minimal / Responsive
+======================================== */
 
-/*
- * RYK!LE — Section-based Lyrics Viewer
- *
- * Expected:
- * window.SONG_PAGE = {
- *   title: "Bara",
- *   status: "Released",
- *   sections: [
- *     {
- *       title: "Verse 1",
- *       lines: ["line 1", "line 2"]
- *     }
- *   ]
- * };
- */
+/* ---------- Design Tokens ---------- */
 
-document.addEventListener("DOMContentLoaded", () => {
-  const song = window.SONG_PAGE || {};
+:root {
+  --paper: #f5f3ef;
+  --ink: #171715;
+  --muted: #77736c;
+  --line: rgba(23, 23, 21, 0.14);
+  --surface: #fffefa;
+  --accent: #a79b86;
 
-  const lyricsContent = document.getElementById("lyrics-content");
-  const titleElement = document.getElementById("song-title");
-  const statusElement = document.getElementById("song-status");
-  const yearElement = document.getElementById("current-year");
+  --content-width: 1120px;
+  --reading-width: 760px;
 
-  const partButton = document.querySelector('[data-view="partial"]');
-  const fullButton = document.querySelector('[data-view="full"]');
+  --header-height: 86px;
+}
 
-  const partSelect = document.getElementById("part-select");
-  const prevButton = document.getElementById("prev-part");
-  const nextButton = document.getElementById("next-part");
-  const progressElement = document.getElementById("lyrics-progress");
+/* ---------- Reset ---------- */
 
-  if (!lyricsContent) {
-    console.warn("[Lyrics Viewer] #lyrics-content was not found.");
-    return;
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--paper);
+}
+
+body {
+  margin: 0;
+
+  color: var(--ink);
+  background: var(--paper);
+
+  font-family:
+    Inter,
+    "Helvetica Neue",
+    Arial,
+    "Noto Sans JP",
+    sans-serif;
+
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+select {
+  font: inherit;
+}
+
+button,
+a,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* ---------- Header / Footer ---------- */
+
+.song-header,
+.song-footer {
+  width: min(
+    calc(100% - 48px),
+    var(--content-width)
+  );
+
+  margin-inline: auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 24px;
+}
+
+.song-header {
+  min-height: var(--header-height);
+  border-bottom: 1px solid var(--line);
+}
+
+.wordmark,
+.footer-wordmark {
+  font-size: 1.15rem;
+  font-weight: 850;
+  letter-spacing: 0.12em;
+}
+
+.wordmark span,
+.footer-wordmark span {
+  color: var(--accent);
+}
+
+.back-link,
+.song-footer a {
+  color: var(--muted);
+  font-size: 0.82rem;
+
+  transition: color 0.2s ease;
+}
+
+.back-link:hover,
+.song-footer a:hover {
+  color: var(--ink);
+}
+
+.song-footer {
+  min-height: 100px;
+  border-top: 1px solid var(--line);
+
+  font-size: 0.8rem;
+}
+
+.song-footer p {
+  color: var(--muted);
+}
+
+/* ---------- Main Layout ---------- */
+
+.song-page {
+  width: min(
+    calc(100% - 48px),
+    var(--content-width)
+  );
+
+  margin-inline: auto;
+}
+
+.song-section {
+  padding: clamp(56px, 8vw, 100px) 0;
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- Hero ---------- */
+
+.song-hero {
+  display: grid;
+
+  grid-template-columns:
+    minmax(240px, 0.85fr)
+    minmax(0, 1.15fr);
+
+  align-items: center;
+
+  gap: clamp(36px, 7vw, 100px);
+
+  padding: clamp(64px, 10vw, 130px) 0;
+}
+
+.song-artwork {
+  overflow: hidden;
+  aspect-ratio: 1;
+
+  background: #e7e3dc;
+  border-radius: 2px;
+}
+
+.song-artwork img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.eyebrow,
+.section-index {
+  margin: 0 0 14px;
+
+  color: var(--muted);
+
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.song-intro h1 {
+  margin: 0;
+
+  font-size: clamp(2.5rem, 7vw, 5.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+
+  overflow-wrap: anywhere;
+}
+
+.song-description {
+  max-width: 620px;
+
+  margin: 26px 0 32px;
+
+  color: #55524c;
+  white-space: pre-line;
+}
+
+/* ---------- Buttons ---------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 50px;
+  padding: 12px 22px;
+
+  border: 1px solid var(--ink);
+
+  font-size: 0.82rem;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.button-dark {
+  color: #fff;
+  background: var(--ink);
+}
+
+.button-dark:hover {
+  color: var(--ink);
+  background: transparent;
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+/* ---------- Section Headings ---------- */
+
+.section-heading {
+  margin-bottom: 38px;
+}
+
+.section-heading .section-index {
+  margin-bottom: 8px;
+}
+
+.section-heading h2 {
+  margin: 0;
+
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+
+.section-aside {
+  margin: 12px 0 0;
+
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ========================================
+   Lyrics — Section Based Display
+======================================== */
+
+.lyrics-section {
+  max-width: var(--reading-width);
+  margin-inline: auto;
+}
+
+.lyrics-content {
+  width: 100%;
+  margin-inline: auto;
+  padding: 12px 0;
+}
+
+/* ---------- Individual Section ---------- */
+
+.lyrics-part {
+  padding: 34px 0;
+
+  border-bottom: 1px solid var(--line);
+}
+
+.lyrics-part:first-child {
+  padding-top: 0;
+}
+
+.lyrics-part:last-child {
+  border-bottom: none;
+}
+
+/* ---------- Section Heading ---------- */
+
+.lyrics-part-heading {
+  display: flex;
+  align-items: baseline;
+
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.lyrics-part-number {
+  flex-shrink: 0;
+
+  color: var(--muted);
+
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+}
+
+.lyrics-part-title {
+  margin: 0;
+
+  font-size: 1.15rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Lyrics Content ---------- */
+
+.lyrics-part-content {
+  margin: 0;
+
+  font-size: clamp(1rem, 2vw, 1.12rem);
+  line-height: 2.05;
+
+  overflow-wrap: anywhere;
+}
+
+/* Each line is displayed individually */
+
+.lyrics-line {
+  display: block;
+  min-height: 1.2em;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Empty lyric lines preserve spacing */
+
+.lyrics-line:empty {
+  min-height: 1.2em;
+}
+
+/* ---------- Loading / Empty State ---------- */
+
+.lyrics-notice {
+  margin: 0;
+
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ========================================
+   Track Information
+======================================== */
+
+.track-info dl {
+  max-width: var(--reading-width);
+  margin: 0;
+}
+
+.track-info dl > div {
+  display: grid;
+
+  grid-template-columns: 150px 1fr;
+  gap: 20px;
+
+  padding: 18px 0;
+
+  border-bottom: 1px solid var(--line);
+}
+
+.track-info dt {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.track-info dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   Responsive — Tablet / Mobile
+======================================== */
+
+@media (max-width: 720px) {
+
+  .song-header,
+  .song-footer,
+  .song-page {
+    width: min(
+      calc(100% - 36px),
+      var(--content-width)
+    );
   }
 
-  // ----------------------------------------
-  // Page information
-  // ----------------------------------------
-
-  if (titleElement && typeof song.title === "string") {
-    titleElement.textContent = song.title;
+  .song-header {
+    min-height: 70px;
   }
 
-  if (statusElement && typeof song.status === "string") {
-    statusElement.textContent = song.status;
+  .song-hero {
+    grid-template-columns: 1fr;
+
+    gap: 30px;
+
+    padding: 48px 0 64px;
   }
 
-  if (yearElement) {
-    yearElement.textContent = String(new Date().getFullYear());
+  .song-artwork {
+    width: min(100%, 520px);
+    margin-inline: auto;
   }
 
-  // ----------------------------------------
-  // Normalize sections
-  // ----------------------------------------
-
-  const sections = Array.isArray(song.sections)
-    ? song.sections
-        .filter(section =>
-          section &&
-          typeof section === "object" &&
-          !Array.isArray(section)
-        )
-        .map((section, index) => ({
-          title:
-            typeof section.title === "string" &&
-            section.title.trim()
-              ? section.title
-              : `Part ${index + 1}`,
-
-          lines: Array.isArray(section.lines)
-            ? section.lines.map(line =>
-                typeof line === "string" ? line : ""
-              )
-            : []
-        }))
-    : [];
-
-  // ----------------------------------------
-  // State
-  // ----------------------------------------
-
-  let viewMode = "partial";
-  let currentPart = 0;
-
-  // ----------------------------------------
-  // Notice
-  // ----------------------------------------
-
-  function showNotice(message) {
-    const notice = document.createElement("p");
-
-    notice.className = "lyrics-notice";
-    notice.textContent = message;
-
-    lyricsContent.replaceChildren(notice);
-
-    if (progressElement) {
-      progressElement.textContent = "";
-    }
-
-    if (prevButton) {
-      prevButton.disabled = true;
-    }
-
-    if (nextButton) {
-      nextButton.disabled = true;
-    }
-
-    if (partSelect) {
-      partSelect.disabled = true;
-    }
+  .song-intro h1 {
+    font-size: clamp(2.6rem, 12vw, 4.4rem);
   }
 
-  // ----------------------------------------
-  // Create section
-  // ----------------------------------------
-
-  function createSection(section, index) {
-    const wrapper = document.createElement("section");
-    wrapper.className = "lyrics-part";
-
-    const heading = document.createElement("div");
-    heading.className = "lyrics-part-heading";
-
-    const number = document.createElement("span");
-    number.className = "lyrics-part-number";
-    number.textContent = String(index + 1).padStart(2, "0");
-
-    const title = document.createElement("h3");
-    title.className = "lyrics-part-title";
-    title.textContent = section.title;
-
-    heading.append(number, title);
-
-    const content = document.createElement("div");
-    content.className = "lyrics-part-content";
-
-    section.lines.forEach(line => {
-      const lyricLine = document.createElement("span");
-
-      lyricLine.className = "lyrics-line";
-      lyricLine.textContent = line;
-
-      content.appendChild(lyricLine);
-    });
-
-    wrapper.append(heading, content);
-
-    return wrapper;
+  .song-section {
+    padding: 56px 0;
   }
 
-  // ----------------------------------------
-  // Populate part selector
-  // ----------------------------------------
-
-  function populatePartSelect() {
-    if (!partSelect) return;
-
-    partSelect.replaceChildren();
-
-    sections.forEach((section, index) => {
-      const option = document.createElement("option");
-
-      option.value = String(index);
-      option.textContent =
-        `${String(index + 1).padStart(2, "0")} / ${section.title}`;
-
-      partSelect.appendChild(option);
-    });
-
-    partSelect.value = String(currentPart);
+  .lyrics-content {
+    padding: 12px 0;
   }
 
-  // ----------------------------------------
-  // Render lyrics
-  // ----------------------------------------
-
-  function renderLyrics() {
-    if (sections.length === 0) {
-      showNotice("歌詞は準備中です。");
-      return;
-    }
-
-    const fragment = document.createDocumentFragment();
-
-    if (viewMode === "full") {
-      sections.forEach((section, index) => {
-        fragment.appendChild(
-          createSection(section, index)
-        );
-      });
-    } else {
-      fragment.appendChild(
-        createSection(
-          sections[currentPart],
-          currentPart
-        )
-      );
-    }
-
-    lyricsContent.replaceChildren(fragment);
-
-    updateControls();
+  .lyrics-part {
+    padding: 28px 0;
   }
 
-  // ----------------------------------------
-  // Update controls
-  // ----------------------------------------
-
-  function updateControls() {
-    const isPartial = viewMode === "partial";
-
-    if (partButton) {
-      partButton.setAttribute(
-        "aria-pressed",
-        String(isPartial)
-      );
-    }
-
-    if (fullButton) {
-      fullButton.setAttribute(
-        "aria-pressed",
-        String(!isPartial)
-      );
-    }
-
-    if (partSelect) {
-      partSelect.disabled = !isPartial;
-      partSelect.value = String(currentPart);
-    }
-
-    if (prevButton) {
-      prevButton.disabled =
-        !isPartial || currentPart === 0;
-    }
-
-    if (nextButton) {
-      nextButton.disabled =
-        !isPartial ||
-        currentPart >= sections.length - 1;
-    }
-
-    if (progressElement) {
-      progressElement.textContent = isPartial
-        ? `Part ${currentPart + 1} / ${sections.length}`
-        : `Full Lyrics — ${sections.length} Parts`;
-    }
+  .lyrics-part-heading {
+    gap: 12px;
+    margin-bottom: 18px;
   }
 
-  // ----------------------------------------
-  // Change part
-  // ----------------------------------------
-
-  function selectPart(index) {
-    if (!Number.isInteger(index)) return;
-    if (index < 0 || index >= sections.length) return;
-
-    currentPart = index;
-
-    renderLyrics();
+  .lyrics-part-title {
+    font-size: 1.05rem;
   }
 
-  function previousPart() {
-    if (viewMode !== "partial") return;
-
-    if (currentPart > 0) {
-      selectPart(currentPart - 1);
-    }
+  .lyrics-part-content {
+    font-size: 1rem;
+    line-height: 1.95;
   }
 
-  function nextPart() {
-    if (viewMode !== "partial") return;
-
-    if (currentPart < sections.length - 1) {
-      selectPart(currentPart + 1);
-    }
+  .track-info dl > div {
+    grid-template-columns: 105px 1fr;
+    gap: 12px;
   }
 
-  // ----------------------------------------
-  // View mode
-  // ----------------------------------------
+  .song-footer {
+    flex-wrap: wrap;
+    padding: 24px 0;
+  }
+}
 
-  function setViewMode(mode) {
-    if (mode !== "partial" && mode !== "full") {
-      return;
-    }
+/* ========================================
+   Reduced Motion
+======================================== */
 
-    viewMode = mode;
+@media (prefers-reduced-motion: reduce) {
 
-    renderLyrics();
+  html {
+    scroll-behavior: auto;
   }
 
-  // ----------------------------------------
-  // Event listeners
-  // ----------------------------------------
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
 
-  if (partButton) {
-    partButton.addEventListener("click", () => {
-      setViewMode("partial");
-    });
+
+/* ========================================
+   Lyrics Viewer — Partial / Full Controls
+======================================== */
+
+.lyrics-view-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.lyrics-view-controls button {
+  min-height: 44px;
+  padding: 8px 22px;
+
+  border: 1px solid var(--line);
+  border-radius: 999px;
+
+  color: var(--ink);
+  background: transparent;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.lyrics-view-controls button[aria-pressed="true"] {
+  color: #fff;
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.lyrics-settings {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  margin-bottom: 28px;
+
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.lyrics-settings select {
+  min-height: 42px;
+  padding: 8px 14px;
+
+  border: 1px solid var(--line);
+  border-radius: 999px;
+
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.lyrics-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  margin-top: 24px;
+  padding-top: 18px;
+
+  border-top: 1px solid var(--line);
+}
+
+.lyrics-navigation button {
+  min-height: 44px;
+  padding: 8px 16px;
+
+  border: 1px solid var(--line);
+  border-radius: 999px;
+
+  background: var(--surface);
+  color: var(--ink);
+
+  cursor: pointer;
+}
+
+.lyrics-navigation button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.lyrics-navigation p {
+  margin: 0;
+
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.lyrics-part {
+  padding: 24px 0;
+}
+
+.lyrics-part-heading {
+  margin-bottom: 12px;
+}
+
+.lyrics-part-content {
+  line-height: 1.85;
+}
+
+.lyrics-part-hidden {
+  display: none !important;
+}
+
+@media (max-width: 720px) {
+  .lyrics-part {
+    padding: 20px 0;
   }
 
-  if (fullButton) {
-    fullButton.addEventListener("click", () => {
-      setViewMode("full");
-    });
+  .lyrics-settings {
+    margin-bottom: 20px;
   }
 
-  if (partSelect) {
-    partSelect.addEventListener("change", () => {
-      selectPart(Number(partSelect.value));
-    });
+  .lyrics-navigation {
+    gap: 8px;
   }
 
-  if (prevButton) {
-    prevButton.addEventListener("click", previousPart);
+  .lyrics-navigation button {
+    padding: 8px 12px;
   }
-
-  if (nextButton) {
-    nextButton.addEventListener("click", nextPart);
-  }
-
-  // ----------------------------------------
-  // Initialize
-  // ----------------------------------------
-
-  if (sections.length === 0) {
-    showNotice("歌詞は準備中です。");
-    return;
-  }
-
-  populatePartSelect();
-  renderLyrics();
-});
+}
