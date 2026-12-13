@@ -1,78 +1,140 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Bara | RYK!LE</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ef">
 
   <meta
     name="description"
-    content="RYK!LE - Bara. Lyrics and song information."
+    content="Bara — RYK!LE. 正しさや誤ち、人との関係性、伝えたい本音と表現の難しさを描いた楽曲。"
   >
+
+  <meta property="og:type" content="music.song">
+  <meta property="og:title" content="Bara — RYK!LE">
+  <meta
+    property="og:description"
+    content="正しさや誤ち、人との関係性、伝えたい本音と表現の難しさを描いた楽曲。"
+  >
+
+  <title>Bara — RYK!LE</title>
 
   <link rel="stylesheet" href="../css/song-detail.css">
 </head>
 
 <body>
 
-  <!-- Header -->
+  <!-- HEADER -->
   <header class="song-header">
-    <a href="../artist.html#works" class="back-link">
-      ← Back to Works
+    <a
+      class="wordmark"
+      href="../artist.html"
+      aria-label="RYK!LE Artist"
+    >
+      RYK<span>!</span>LE
     </a>
 
-    <div class="song-header-content">
-      <p class="artist-name">RYK!LE</p>
-
-      <h1 id="song-title">Bara</h1>
-
-      <p class="song-status" id="song-status">
-        Released
-      </p>
-    </div>
+    <a class="back-link" href="../artist.html#works">
+      ← Selected Works
+    </a>
   </header>
 
-  <!-- Main -->
+
   <main class="song-page">
 
-    <!-- Song Introduction -->
-    <section class="song-introduction">
-      <h2>About This Song</h2>
+    <!-- HERO -->
+    <section class="song-hero" aria-labelledby="song-title">
 
-      <p>
-        「Bara」は、正しさや誤ち、人との関係性、
-        そして伝えたい本音と表現の難しさを描いた楽曲。
-      </p>
-    </section>
-
-    <!-- Lyrics -->
-    <section class="lyrics-section" id="lyrics">
-
-      <div class="lyrics-section-header">
-        <h2>Lyrics</h2>
-
-        <div class="lyrics-view-controls">
-          <button
-            type="button"
-            data-view="partial"
-            aria-pressed="true"
-          >
-            Partial
-          </button>
-
-          <button
-            type="button"
-            data-view="full"
-            aria-pressed="false"
-          >
-            Full
-          </button>
-        </div>
+      <div class="song-artwork">
+        <img
+          src="../../../assets/artwork/bara.jpg"
+          alt="Bara artwork"
+          fetchpriority="high"
+        >
       </div>
 
-      <!-- Lines per view -->
+      <div class="song-intro">
+
+        <p class="eyebrow">SINGLE / RYK!LE</p>
+
+        <h1 id="song-title">Bara</h1>
+
+        <p class="song-description">
+          正しさや誤ち、人との関係性。
+          <br>
+          伝えたいことが上手く伝わらない葛藤と、
+          <br>
+          それでも言葉を探し続ける姿を描いた楽曲。
+          <br>
+          綺麗事なのか、他人事なのか。
+          <br>
+          自分と誰かの考え方が重なり合う中で、
+          <br>
+          本音をどう伝えるかを問いかけている。
+          <br>
+          綺麗だけれど尖ったバラのように、
+          <br>
+          表現の中にある矛盾と可能性を描いている。
+        </p>
+
+        <a
+          class="button button-dark"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Listen to the track ↗
+        </a>
+
+      </div>
+
+    </section>
+
+
+    <!-- LYRICS -->
+    <section
+      class="song-section lyrics-section"
+      aria-labelledby="lyrics-heading"
+    >
+
+      <div class="section-heading">
+
+        <p class="section-index">01 / LYRICS</p>
+
+        <h2 id="lyrics-heading">Lyrics</h2>
+
+        <p class="section-aside">
+          Words, rhythm and expression.
+        </p>
+
+      </div>
+
+
+      <!-- Lyrics View Controls -->
+      <div class="lyrics-view-controls">
+
+        <button
+          type="button"
+          data-view="partial"
+          aria-pressed="true"
+        >
+          Partial
+        </button>
+
+        <button
+          type="button"
+          data-view="full"
+          aria-pressed="false"
+        >
+          Full
+        </button>
+
+      </div>
+
+
+      <!-- Lines Per View -->
       <div class="lyrics-settings">
+
         <label for="line-count">
           Lines per view
         </label>
@@ -81,22 +143,25 @@
           <option value="2" selected>2 Lines</option>
           <option value="3">3 Lines</option>
         </select>
+
       </div>
+
 
       <!-- Lyrics Content -->
       <div
-        class="lyrics-content"
         id="lyrics-content"
+        class="lyrics-content"
         aria-live="polite"
-        aria-atomic="true"
       >
         <p class="lyrics-notice">
-          Loading lyrics...
+          歌詞を読み込んでいます。
         </p>
       </div>
 
-      <!-- Navigation -->
+
+      <!-- Lyrics Navigation -->
       <div class="lyrics-navigation">
+
         <button
           type="button"
           id="prev-lines"
@@ -105,29 +170,40 @@
           ← Previous
         </button>
 
-        <p
-          id="lyrics-progress"
-          aria-live="polite"
-        >
-          0 / 0
+        <p id="lyrics-progress" aria-live="polite">
+          1 / 16
         </p>
 
         <button
           type="button"
           id="next-lines"
-          disabled
         >
           Next →
         </button>
+
       </div>
 
     </section>
 
-    <!-- Song Information -->
-    <section class="song-information">
-      <h2>Song Information</h2>
+
+    <!-- TRACK INFORMATION -->
+    <section
+      class="song-section track-info"
+      aria-labelledby="info-heading"
+    >
+
+      <div class="section-heading">
+
+        <p class="section-index">02 / INFORMATION</p>
+
+        <h2 id="info-heading">
+          Track Information
+        </h2>
+
+      </div>
 
       <dl>
+
         <div>
           <dt>Artist</dt>
           <dd>RYK!LE</dd>
@@ -139,54 +215,42 @@
         </div>
 
         <div>
+          <dt>Type</dt>
+          <dd>Single</dd>
+        </div>
+
+        <div>
           <dt>Status</dt>
           <dd>Released</dd>
         </div>
+
+        <div>
+          <dt>Credits</dt>
+          <dd>Written, composed and produced by RYK!LE</dd>
+        </div>
+
       </dl>
-    </section>
 
-    <!-- Credits -->
-    <section class="song-credits">
-      <h2>Credits</h2>
-
-      <p>
-        Music / Lyrics / Artist : RYK!LE
-      </p>
-    </section>
-
-    <!-- Streaming -->
-    <section class="song-streaming">
-      <h2>Listen</h2>
-
-      <p>
-        Listen to Bara on your preferred streaming platform.
-      </p>
-
-      <!-- Replace # with the actual streaming URL -->
-      <a
-        href="#"
-        class="streaming-link"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Listen to Bara
-      </a>
     </section>
 
   </main>
 
-  <!-- Footer -->
+
+  <!-- FOOTER -->
   <footer class="song-footer">
+
     <a href="../artist.html#works">
-      Back to Works
+      ← Back to Selected Works
     </a>
 
     <p>
-      © <span id="current-year"></span> RYK!LE
+      © <span id="current-year">2026</span> RYK!LE
     </p>
+
   </footer>
 
-  <!-- Song Data -->
+
+  <!-- SONG DATA -->
   <script>
     window.SONG_PAGE = {
       id: "bara",
@@ -372,7 +436,7 @@
         },
 
         {
-          title: "Build-up",
+          title: "Build-up 1",
           lines: [
             "正し方 Let me know",
             "誤ち We should not",
@@ -420,7 +484,7 @@
         },
 
         {
-          title: "Build-up",
+          title: "Build-up 2",
           lines: [
             "分からない",
             "自分の Mind",
@@ -443,8 +507,9 @@
     };
   </script>
 
-  <!-- Lyrics Viewer -->
-  <script src="../js/lyrics-view.js"></script>
+
+  <!-- LYRICS VIEWER -->
+  <script src="../js/lyrics-view.js" defer></script>
 
 </body>
 </html>
