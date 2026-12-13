@@ -429,6 +429,27 @@ document.addEventListener("DOMContentLoaded", () => {
       trackPlatforms.appendChild(link);
     });
 
+    const songPagePaths = {
+      "no-lose": "songs/no-lose.html",
+      "jung-myself": "songs/jung-myself.html",
+      "nandemo": "songs/nandemo.html",
+      "kouishou": "songs/kouishou.html",
+      "child": "songs/child.html",
+      "bara": "songs/bara.html"
+    };
+
+    const songPagePath = songPagePaths[trackId];
+
+    if (songPagePath) {
+      const songPageLink = document.createElement("a");
+      songPageLink.href = songPagePath;
+      songPageLink.className = "song-detail-page-link";
+      songPageLink.textContent = currentLanguage === "en"
+        ? "Open song page ↗"
+        : "楽曲ページを見る ↗";
+      trackPlatforms.appendChild(songPageLink);
+    }
+
     trackDetail.hidden = false;
 
     clearTrackSelection();
