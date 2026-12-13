@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ef">
+  <meta name="description" content="SONG DESCRIPTION — RYK!LE">
+  <title>SONG TITLE — RYK!LE</title>
+  <link rel="stylesheet" href="../css/song-detail.css">
+</head>
+<body>
+  <header class="song-header">
+    <a class="wordmark" href="../artist.html">RYK!LE</a>
+    <a class="back-link" href="../artist.html#works">← Selected Works</a>
+  </header>
+
+  <main class="song-page">
+    <section class="song-hero" aria-labelledby="song-title">
+      <div class="song-artwork">
+        <img src="../../../assets/artwork/ARTWORK-FILENAME.jpg" alt="SONG TITLE artwork">
+      </div>
+      <div class="song-intro">
+        <p class="eyebrow">RYK!LE / MUSIC</p>
+        <h1 id="song-title">SONG TITLE</h1>
+        <p class="song-description">SONG DESCRIPTION</p>
+        <a class="button button-dark" href="STREAMING-URL" target="_blank" rel="noopener noreferrer">Listen to the track ↗</a>
+      </div>
+    </section>
+
+    <section class="song-section lyrics-section" aria-labelledby="lyrics-heading">
+      <div class="section-heading">
+        <p class="section-index">01 / LYRICS</p>
+        <h2 id="lyrics-heading">Lyrics</h2>
+        <p class="section-aside">Words, rhythm and expression.</p>
+      </div>
+
+      <div class="lyrics-controls">
+        <label for="line-count">Lines per view</label>
+        <select id="line-count">
+          <option value="8">8 lines</option>
+          <option value="12" selected>12 lines</option>
+          <option value="16">16 lines</option>
+        </select>
+      </div>
+
+      <div class="lyrics-progress" aria-hidden="true"><span id="lyrics-progress"></span></div>
+      <div id="lyrics-content" class="lyrics-content" aria-live="polite">
+        <p>Lyrics will be displayed here.</p>
+      </div>
+
+      <div class="lyrics-navigation" id="lyrics-navigation">
+        <button type="button" id="prev-lines" disabled>← Previous</button>
+        <span id="line-count-label">—</span>
+        <button type="button" id="next-lines">Next →</button>
+      </div>
+      <button type="button" class="view-btn" data-view="full">View full lyrics</button>
+    </section>
+
+    <section class="song-section track-info" aria-labelledby="info-heading">
+      <div class="section-heading">
+        <p class="section-index">02 / INFORMATION</p>
+        <h2 id="info-heading">Track Information</h2>
+      </div>
+      <dl>
+        <div><dt>Artist</dt><dd>RYK!LE</dd></div>
+        <div><dt>Title</dt><dd>SONG TITLE</dd></div>
+        <div><dt>Release</dt><dd>RELEASE DATE / STATUS</dd></div>
+        <div><dt>Credits</dt><dd>Written, composed and produced by RYK!LE</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="song-footer">
+    <a href="../artist.html#works">← Back to Selected Works</a>
+    <p>© <span id="current-year">2026</span> RYK!LE</p>
+  </footer>
+
+  <script src="../js/lyrics-view.js" defer></script>
+</body>
+</html>
