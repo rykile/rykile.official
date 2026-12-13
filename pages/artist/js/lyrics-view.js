@@ -1,233 +1,125 @@
+"use strict";
 
-/* ===================================
-   SONG DATA
-=================================== */
+/*
+ * RYK!LE — Shared lyrics viewer
+ * Each song page defines window.SONG_PAGE before loading this file.
+ */
 
-const song = {
+document.addEventListener("DOMContentLoaded", () => {
+  const song = window.SONG_PAGE || {
+    title: "Untitled",
+    status: "Unspecified",
+    lyrics: []
+  };
 
-  title: "Bara",
+  const lyricsContent = document.getElementById("lyrics-content");
+  const progressBar = document.getElementById("lyrics-progress");
+  const progressLabel = document.getElementById("line-count-label");
+  const prevButton = document.getElementById("prev-lines");
+  const nextButton = document.getElementById("next-lines");
+  const lineCountSelect = document.getElementById("line-count");
+  const navigation = document.getElementById("lyrics-navigation");
+  const fullViewButton = document.querySelector('[data-view="full"]');
+  const titleElement = document.getElementById("song-title");
+  const statusElement = document.getElementById("song-status");
+  const yearElement = document.getElementById("current-year");
 
-  status: "released",
+  if (!lyricsContent) return;
 
-  lyrics: [
-    "[Verse 1]",
-    "ここに歌詞の1行目",
-    "ここに歌詞の2行目",
-    "ここに歌詞の3行目",
-    "ここに歌詞の4行目",
-    "",
-    "[Chorus]",
-    "ここに歌詞の5行目",
-    "ここに歌詞の6行目",
-    "ここに歌詞の7行目",
-    "ここに歌詞の8行目"
-  ]
+  const lyrics = Array.isArray(song.lyrics) ? song.lyrics : [];
+  let viewMode = "partial";
+  let currentPage = 0;
 
-};
+  if (titleElement && song.title) titleElement.textContent = song.title;
+  if (statusElement && song.status) statusElement.textContent = song.status;
+  if (yearElement) yearElement.textContent = String(new Date().getFullYear());
 
+  function getPages() {
+    const linesPerPage = Math.max(1, Number(lineCountSelect?.value || 12));
+    const pages = [];
 
-/* ===================================
-   ELEMENTS
-=================================== */
-
-const lyricsContent =
-  document.getElementById("lyrics-content");
-
-const progress =
-  document.getElementById("lyrics-progress");
-
-const prevButton =
-  document.getElementById("prev-lines");
-
-const nextButton =
-  document.getElementById("next-lines");
-
-const lineCount =
-  document.getElementById("line-count");
-
-const navigation =
-  document.getElementById("lyrics-navigation");
-
-const viewButtons =
-  document.querySelectorAll(".view-btn");
-
-
-/* ===================================
-   STATE
-=================================== */
-
-let viewMode = "partial";
-let currentPage = 0;
-
-
-/* ===================================
-   LYRICS PROCESSING
-=================================== */
-
-// Empty lines are retained as stanza separators.
-const lyrics = song.lyrics;
-
-function getPages() {
-
-  const linesPerPage = Number(lineCount.value);
-
-  const pages = [];
-
-  for (
-    let i = 0;
-    i < lyrics.length;
-    i += linesPerPage
-  ) {
-
-    pages.push(
-      lyrics.slice(i, i + linesPerPage)
-    );
-
-  }
-
-  return pages;
-
-}
-
-
-/* ===================================
-   DISPLAY
-=================================== */
-
-function renderLyrics() {
-
-  lyricsContent.classList.add("fade");
-
-  setTimeout(() => {
-
-    if (viewMode === "full") {
-
-      lyricsContent.textContent =
-        lyrics.join("\n");
-
-      navigation.hidden = true;
-
-    } else {
-
-      const pages = getPages();
-
-      currentPage = Math.min(
-        currentPage,
-        pages.length - 1
-      );
-
-      lyricsContent.textContent =
-        pages[currentPage].join("\n");
-
-      navigation.hidden = false;
-
-      progress.textContent =
-        `${currentPage + 1} / ${pages.length}`;
-
-      prevButton.disabled =
-        currentPage === 0;
-
-      nextButton.disabled =
-        currentPage >= pages.length - 1;
-
+    for (let index = 0; index < lyrics.length; index += linesPerPage) {
+      pages.push(lyrics.slice(index, index + linesPerPage));
     }
 
-    lyricsContent.classList.remove("fade");
+    return pages;
+  }
 
-  }, 120);
+  function setMessage(message) {
+    lyricsContent.replaceChildren();
+    const paragraph = document.createElement("p");
+    paragraph.className = "lyrics-notice";
+    paragraph.textContent = message;
+    lyricsContent.appendChild(paragraph);
+  }
 
-}
+  function renderLyrics() {
+    lyricsContent.classList.add("fade");
 
+    window.requestAnimationFrame(() => {
+      if (lyrics.length === 0) {
+        setMessage("歌詞は準備中です。");
+        if (navigation) navigation.hidden = true;
+        if (progressBar) progressBar.style.width = "0%";
+        if (progressLabel) progressLabel.textContent = "Lyrics pending";
+        if (fullViewButton) fullViewButton.disabled = true;
+        lyricsContent.classList.remove("fade");
+        return;
+      }
 
-/* ===================================
-   VIEW MODE
-=================================== */
+      if (fullViewButton) fullViewButton.disabled = false;
 
-viewButtons.forEach(button => {
+      if (viewMode === "full") {
+        lyricsContent.textContent = lyrics.join("\n");
+        if (navigation) navigation.hidden = true;
+        if (progressBar) progressBar.style.width = "100%";
+        if (progressLabel) progressLabel.textContent = "Full lyrics";
+      } else {
+        const pages = getPages();
+        currentPage = Math.min(currentPage, pages.length - 1);
+        lyricsContent.textContent = pages[currentPage].join("\n");
 
-  button.addEventListener("click", () => {
+        if (navigation) navigation.hidden = false;
+        if (progressLabel) progressLabel.textContent = `${currentPage + 1} / ${pages.length}`;
+        if (progressBar) progressBar.style.width = `${((currentPage + 1) / pages.length) * 100}%`;
+        if (prevButton) prevButton.disabled = currentPage === 0;
+        if (nextButton) nextButton.disabled = currentPage >= pages.length - 1;
+      }
 
-    viewMode = button.dataset.view;
+      if (fullViewButton) {
+        fullViewButton.textContent = viewMode === "full" ? "Return to page view" : "View full lyrics";
+        fullViewButton.setAttribute("aria-pressed", String(viewMode === "full"));
+      }
 
-    currentPage = 0;
-
-    viewButtons.forEach(btn => {
-
-      const active =
-        btn === button;
-
-      btn.classList.toggle(
-        "active",
-        active
-      );
-
-      btn.setAttribute(
-        "aria-pressed",
-        active
-      );
-
+      lyricsContent.classList.remove("fade");
     });
+  }
 
-    renderLyrics();
-
+  prevButton?.addEventListener("click", () => {
+    if (currentPage > 0) {
+      currentPage -= 1;
+      renderLyrics();
+    }
   });
 
-});
+  nextButton?.addEventListener("click", () => {
+    const pages = getPages();
+    if (currentPage < pages.length - 1) {
+      currentPage += 1;
+      renderLyrics();
+    }
+  });
 
-
-/* ===================================
-   PAGE NAVIGATION
-=================================== */
-
-prevButton.addEventListener("click", () => {
-
-  if (currentPage > 0) {
-
-    currentPage--;
-
+  lineCountSelect?.addEventListener("change", () => {
+    currentPage = 0;
     renderLyrics();
+  });
 
-  }
-
-});
-
-
-nextButton.addEventListener("click", () => {
-
-  const pages = getPages();
-
-  if (currentPage < pages.length - 1) {
-
-    currentPage++;
-
+  fullViewButton?.addEventListener("click", () => {
+    viewMode = viewMode === "full" ? "partial" : "full";
+    currentPage = 0;
     renderLyrics();
-
-  }
-
-});
-
-
-/* ===================================
-   LINE COUNT
-=================================== */
-
-lineCount.addEventListener("change", () => {
-
-  currentPage = 0;
+  });
 
   renderLyrics();
-
 });
-
-
-/* ===================================
-   INITIALIZE
-=================================== */
-
-document.getElementById("song-title")
-  .textContent = song.title;
-
-document.getElementById("song-status")
-  .textContent = song.status;
-
-renderLyrics();
