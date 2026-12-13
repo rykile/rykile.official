@@ -432,7 +432,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const songPagePaths = {
       "no-lose": "songs/no-lose.html",
       "jung-myself": "songs/jung-myself.html",
-      "nandemo": "songs/nandemo.html",
+      "nandemo": "songs/nantodemo.html",
       "kouishou": "songs/kouishou.html",
       "child": "songs/child.html",
       "bara": "songs/bara.html"
