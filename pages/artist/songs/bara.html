@@ -2,198 +2,224 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Bara — RYK!LE</title>
+  <title>Bara | RYK!LE</title>
+
+  <meta
+    name="description"
+    content="RYK!LE - Bara. Lyrics and song information."
+  >
 
   <link rel="stylesheet" href="../css/song-detail.css">
 </head>
 
 <body>
 
-  <main class="song-page">
+  <!-- Header -->
+  <header class="song-header">
+    <a href="../artist.html#works" class="back-link">
+      ← Back to Works
+    </a>
 
-    <!-- Navigation -->
-    <nav class="song-nav">
-      <a href="../artist.html#works">← Artist</a>
-    </nav>
-
-    <!-- Song Header -->
-    <header class="song-header">
-
-      <p class="eyebrow">RYK!LE — ARTIST</p>
+    <div class="song-header-content">
+      <p class="artist-name">RYK!LE</p>
 
       <h1 id="song-title">Bara</h1>
 
-      <p class="song-subtitle">
-        Lyrics / Song Details
-      </p>
-
-      <!-- Song Status -->
-      <span class="song-status" id="song-status">
+      <p class="song-status" id="song-status">
         Released
-      </span>
-
-      <p class="song-description">
-        A song by RYK!LE.
       </p>
+    </div>
+  </header>
 
-    </header>
+  <!-- Main -->
+  <main class="song-page">
+
+    <!-- Song Introduction -->
+    <section class="song-introduction">
+      <h2>About This Song</h2>
+
+      <p>
+        「Bara」は、正しさや誤ち、人との関係性、
+        そして伝えたい本音と表現の難しさを描いた楽曲。
+      </p>
+    </section>
+
     <!-- Lyrics -->
-    <section class="song-section lyrics-section"
-      aria-labelledby="lyrics-heading">
-      
-      <div class="section-heading">
-        <p class="section-index">01 / LYRICS</p>
-        <h2 id="lyrics-heading">Lyrics</h2>
-        <p class="section-aside">
-          Words, rhythm and expression.
-        </p>
-      </div>
-      
-      <!-- Display Settings -->
-      <div class="lyrics-controls">
+    <section class="lyrics-section" id="lyrics">
 
-        <div class="view-switch">
+      <div class="lyrics-section-header">
+        <h2>Lyrics</h2>
+
+        <div class="lyrics-view-controls">
           <button
-            class="view-btn active"
+            type="button"
             data-view="partial"
-            aria-pressed="true">
+            aria-pressed="true"
+          >
             Partial
           </button>
 
           <button
-            class="view-btn"
+            type="button"
             data-view="full"
-            aria-pressed="false">
+            aria-pressed="false"
+          >
             Full
           </button>
         </div>
+      </div>
 
-        <label class="line-setting">
-          Lines
-
-          <select id="line-count">
-            <option value="2">2 Lines</option>
-            <option value="3">3 Lines</option>
-          </select>
+      <!-- Lines per view -->
+      <div class="lyrics-settings">
+        <label for="line-count">
+          Lines per view
         </label>
 
+        <select id="line-count">
+          <option value="2" selected>2 Lines</option>
+          <option value="3">3 Lines</option>
+        </select>
       </div>
 
-
-      <!-- Lyrics Display -->
-      <div class="lyrics-box">
-
-        <div id="lyrics-content"
-             class="lyrics-content"
-             aria-live="polite">
-
-          <!-- JavaScript inserts lyrics here -->
-
-        </div>
-
+      <!-- Lyrics Content -->
+      <div
+        class="lyrics-content"
+        id="lyrics-content"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        <p class="lyrics-notice">
+          Loading lyrics...
+        </p>
       </div>
 
-
-      <!-- Partial Navigation -->
-      <div id="lyrics-navigation"
-           class="lyrics-navigation">
-
-        <button id="prev-lines" disabled>
+      <!-- Navigation -->
+      <div class="lyrics-navigation">
+        <button
+          type="button"
+          id="prev-lines"
+          disabled
+        >
           ← Previous
         </button>
 
-        <span id="lyrics-progress">
-          1 / 1
-        </span>
+        <p
+          id="lyrics-progress"
+          aria-live="polite"
+        >
+          0 / 0
+        </p>
 
-        <button id="next-lines">
+        <button
+          type="button"
+          id="next-lines"
+          disabled
+        >
           Next →
         </button>
-
       </div>
 
     </section>
 
-
     <!-- Song Information -->
     <section class="song-information">
+      <h2>Song Information</h2>
 
-      <h2>About This Song</h2>
+      <dl>
+        <div>
+          <dt>Artist</dt>
+          <dd>RYK!LE</dd>
+        </div>
 
-      <p>
-        制作背景や楽曲に込めた思いを掲載するエリア。
-      </p>
+        <div>
+          <dt>Title</dt>
+          <dd>Bara</dd>
+        </div>
 
+        <div>
+          <dt>Status</dt>
+          <dd>Released</dd>
+        </div>
+      </dl>
     </section>
-
 
     <!-- Credits -->
     <section class="song-credits">
-
       <h2>Credits</h2>
 
-      <p>Lyrics : RYK!LE</p>
-      <p>Music : RYK!LE</p>
-
+      <p>
+        Music / Lyrics / Artist : RYK!LE
+      </p>
     </section>
 
-
-    <!-- Listen -->
-    <section class="song-listen">
-
+    <!-- Streaming -->
+    <section class="song-streaming">
       <h2>Listen</h2>
 
-      <a href="#" target="_blank" rel="noopener">
-        SoundCloud
-      </a>
+      <p>
+        Listen to Bara on your preferred streaming platform.
+      </p>
 
+      <!-- Replace # with the actual streaming URL -->
+      <a
+        href="#"
+        class="streaming-link"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Listen to Bara
+      </a>
     </section>
 
-
-    <!-- Footer -->
-    <footer class="song-footer">
-
-      <a href="../works.html">
-        ← Back to Works
-      </a>
-
-    </footer>
-
   </main>
-  
-  <!-- SONG DATA -->
+
+  <!-- Footer -->
+  <footer class="song-footer">
+    <a href="../artist.html#works">
+      Back to Works
+    </a>
+
+    <p>
+      © <span id="current-year"></span> RYK!LE
+    </p>
+  </footer>
+
+  <!-- Song Data -->
   <script>
-  window.SONG_PAGE = {
-    id: "bara",
-    title: "Bara",
-    status: "Released",
-    
-    sections: [
-      {
-        name: "Intro",
-        lyrics: [
-          "RYK!LE BEAT"
-        ]
-      },
-      {
-        name: "Verse 1",
-        lyrics: [
-          "What I wanna say",
-          "ぐちゃぐちゃすぎでも",
-          "To be honest",
-          "本音も見えないよ",
-          "カタコト",
-          "自分の 文脈・内容",
-          "今はもう",
-          "Tryna say it",
-          "どストレートにな"
-        ]
-      },
+    window.SONG_PAGE = {
+      id: "bara",
+      title: "Bara",
+      status: "Released",
+
+      sections: [
+
         {
-          name: "Pre-Chorus 1",
-          lyrics: [
+          title: "Intro",
+          lines: [
+            "RYK!LE BEAT"
+          ]
+        },
+
+        {
+          title: "Verse 1",
+          lines: [
+            "What I wanna say",
+            "ぐちゃぐちゃすぎでも",
+            "To be honest",
+            "本音も見えないよ",
+            "カタコト",
+            "自分の 文脈・内容",
+            "今はもう",
+            "Tryna say it",
+            "どストレートにな"
+          ]
+        },
+
+        {
+          title: "Pre-Chorus 1",
+          lines: [
             "周りから",
             "聞こえる",
             "慰めの声",
@@ -208,9 +234,10 @@
             "誰かの叫びが"
           ]
         },
+
         {
-          name: "Chorus 1",
-          lyrics: [
+          title: "Chorus 1",
+          lines: [
             "綺麗事？",
             "Yea..?",
             "他人事？",
@@ -227,9 +254,10 @@
             "You will be fine"
           ]
         },
+
         {
-          name: "Verse 2",
-          lyrics: [
+          title: "Verse 2",
+          lines: [
             "今日誰かしら",
             "会ってきたのか",
             "それとも",
@@ -241,9 +269,10 @@
             "また一歩二歩前進"
           ]
         },
+
         {
-          name: "Pre-Chorus 2",
-          lyrics: [
+          title: "Pre-Chorus 2",
+          lines: [
             "正し方 Idk",
             "誤ち We just know",
             "重なる Memories",
@@ -253,9 +282,10 @@
             "試行錯誤するよ"
           ]
         },
+
         {
-          name: "Chorus 2",
-          lyrics: [
+          title: "Chorus 2",
+          lines: [
             "綺麗事？",
             "Yea..?",
             "他人事？",
@@ -272,9 +302,10 @@
             "You will be fine"
           ]
         },
+
         {
-          name: "Chorus 2 (Repeat)",
-          lyrics: [
+          title: "Chorus 2 (Repeat)",
+          lines: [
             "綺麗事？",
             "Yea..?",
             "他人事？",
@@ -291,9 +322,10 @@
             "You will be fine"
           ]
         },
+
         {
-          name: "Verse 3",
-          lyrics: [
+          title: "Verse 3",
+          lines: [
             "表面良さげで",
             "裏面駄目",
             "今日も無念",
@@ -307,9 +339,10 @@
             "僕ら実際"
           ]
         },
+
         {
-          name: "Pre-Chorus 3",
-          lyrics: [
+          title: "Pre-Chorus 3",
+          lines: [
             "まだ僕ら",
             "分かりあえてない",
             "多分ね",
@@ -318,13 +351,14 @@
             "怖いね",
             "考え方一定でも",
             "駄目だよねって",
-             "出てるよ僕の",
+            "出てるよ僕の",
             "脳裏中から指令"
           ]
         },
+
         {
-          name: "Bridge",
-          lyrics: [
+          title: "Bridge",
+          lines: [
             "今日君とは",
             "分かりあえたかな",
             "それとも",
@@ -336,9 +370,10 @@
             "また一歩二歩安定"
           ]
         },
+
         {
-          name: "Pre-Chorus 4",
-          lyrics: [
+          title: "Build-up",
+          lines: [
             "正し方 Let me know",
             "誤ち We should not",
             "重なる Experience",
@@ -348,9 +383,10 @@
             "伝わるよきっと"
           ]
         },
+
         {
-          name: "Chorus 3",
-          lyrics: [
+          title: "Chorus 3",
+          lines: [
             "綺麗事？",
             "Yea..?",
             "他人事？",
@@ -367,9 +403,10 @@
             "You will be fine"
           ]
         },
+
         {
-          name: "Refrain",
-          lyrics: [
+          title: "Refrain",
+          lines: [
             "What I wanna say",
             "ぐちゃぐちゃすぎでも",
             "To be honest",
@@ -381,9 +418,10 @@
             "どストレートにな"
           ]
         },
+
         {
-          name: "Build-up",
-          lyrics: [
+          title: "Build-up",
+          lines: [
             "分からない",
             "自分の Mind",
             "Tryna be right",
@@ -392,17 +430,20 @@
             "尖ったバラみたい"
           ]
         },
+
         {
-          name: "Outro",
-          lyrics: [
+          title: "Outro",
+          lines: [
             "RYK!LE",
             "RYK!LE BEAT"
           ]
         }
+
       ]
     };
   </script>
 
+  <!-- Lyrics Viewer -->
   <script src="../js/lyrics-view.js"></script>
 
 </body>
