@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -9,23 +10,34 @@
   <meta property="og:title" content="Jung Myself — RYK!LE">
   <meta property="og:description" content="他人の声や評価に揺らぎながらも、自分自身を守り抜こうとする姿を描いた楽曲。">
   <title>Jung Myself — RYK!LE</title>
+
   <link rel="stylesheet" href="../css/song-detail.css">
 </head>
+
 <body>
   <header class="song-header">
-    <a class="wordmark" href="../artist.html" aria-label="RYK!LE Artist">RYK<span>!</span>LE</a>
-    <a class="back-link" href="../artist.html#works">← Selected Works</a>
+    <a class="wordmark" href="../artist.html" aria-label="RYK!LE Artist">
+      RYK<span>!</span>LE
+    </a>
+    <a class="back-link" href="../artist.html#works">
+      ← Selected Works
+    </a>
   </header>
 
   <main class="song-page">
     <section class="song-hero" aria-labelledby="song-title">
       <div class="song-artwork">
-        <img src="../../../assets/artwork/jung-myself.jpg" alt="Jung Myself artwork" fetchpriority="high">
+        <img
+          src="../../../assets/artwork/jung-myself.jpg"
+          alt="Jung Myself artwork"
+          fetchpriority="high"
+        >
       </div>
 
       <div class="song-intro">
         <p class="eyebrow">RELEASE / RYK!LE</p>
         <h1 id="song-title">Jung Myself</h1>
+
         <p class="song-description">
           他人の声や評価に揺らぎながらも、自分自身を守り抜こうとする姿を描いた楽曲。
           <br>
@@ -35,19 +47,22 @@
           <br>
           「それでも自分は自分でいい」と信じるための想いを込めている。
         </p>
-        <a class="button button-dark"
-          href="https://soundcloud.com/rykile/jung-myself-1?in=rykile/sets/
-          ryk-le&si=e8bab7de209e44d6b58038fa0e971cfa&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing"
+
+        <a
+          class="button button-dark"
+          href="https://soundcloud.com/rykile/jung-myself-1?in=rykile/sets/ryk-le&si=e8bab7de209e44d6b58038fa0e971cfa&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing"
           target="_blank"
-          rel="noopener noreferrer">
+          rel="noopener noreferrer"
+        >
           Listen to the track ↗
         </a>
       </div>
     </section>
 
-    <section class="song-section lyrics-section"
-      aria-labelledby="lyrics-heading">
-      
+    <section
+      class="song-section lyrics-section"
+      aria-labelledby="lyrics-heading"
+    >
       <div class="section-heading">
         <p class="section-index">01 / LYRICS</p>
         <h2 id="lyrics-heading">Lyrics</h2>
@@ -55,8 +70,48 @@
           Words, rhythm and expression.
         </p>
       </div>
-      
-      <div id="lyrics-content" class="lyrics-content">
+
+      <div class="lyrics-view-controls" aria-label="Lyrics display mode">
+        <button
+          type="button"
+          class="view-btn"
+          id="part-mode"
+          data-view="part"
+          aria-pressed="true"
+        >
+          Part
+        </button>
+
+        <button
+          type="button"
+          class="view-btn"
+          id="full-mode"
+          data-view="full"
+          aria-pressed="false"
+        >
+          Full Lyrics
+        </button>
+      </div>
+
+      <div class="lyrics-settings">
+        <label for="part-select">Section</label>
+        <select id="part-select">
+          <option value="0">Intro</option>
+          <option value="1">Verse 1</option>
+          <option value="2">Pre-Chorus</option>
+          <option value="3">Chorus</option>
+          <option value="4">Verse 2</option>
+          <option value="5">Chorus 2</option>
+          <option value="6">Bridge</option>
+          <option value="7">Outro</option>
+        </select>
+      </div>
+
+      <div
+        id="lyrics-content"
+        class="lyrics-content"
+        aria-live="polite"
+      >
         <p class="lyrics-notice">歌詞を読み込んでいます。</p>
       </div>
 
@@ -64,36 +119,53 @@
         <span id="lyrics-progress"></span>
       </div>
 
-      <div id="lyrics-content" class="lyrics-content" aria-live="polite">
-        <p>歌詞は準備中です。</p>
-      </div>
-
       <div class="lyrics-navigation" id="lyrics-navigation">
-        <button type="button" id="prev-lines" disabled>← Previous</button>
-        <span id="line-count-label">0 / 0</span>
-        <button type="button" id="next-lines" disabled>Next →</button>
-      </div>
+        <button type="button" id="prev-part" disabled>
+          ← Previous
+        </button>
 
-      <button type="button" class="view-btn" data-view="full" aria-pressed="false">View full lyrics</button>
+        <span id="part-count-label">1 / 8</span>
+
+        <button type="button" id="next-part">
+          Next →
+        </button>
+      </div>
     </section>
 
-    <section class="song-section track-info" aria-labelledby="info-heading">
+    <section
+      class="song-section track-info"
+      aria-labelledby="info-heading"
+    >
       <div class="section-heading">
         <p class="section-index">02 / INFORMATION</p>
         <h2 id="info-heading">Track Information</h2>
       </div>
 
       <dl>
-        <div><dt>Artist</dt><dd>RYK!LE</dd></div>
-        <div><dt>Title</dt><dd>Jung Myself</dd></div>
-        <div><dt>Type</dt><dd>Released</dd></div>
-        <div><dt>Credits</dt><dd>Written, composed and produced by RYK!LE</dd></div>
+        <div>
+          <dt>Artist</dt>
+          <dd>RYK!LE</dd>
+        </div>
+        <div>
+          <dt>Title</dt>
+          <dd>Jung Myself</dd>
+        </div>
+        <div>
+          <dt>Type</dt>
+          <dd>Released</dd>
+        </div>
+        <div>
+          <dt>Credits</dt>
+          <dd>Written, composed and produced by RYK!LE</dd>
+        </div>
       </dl>
     </section>
   </main>
 
   <footer class="song-footer">
-    <a href="../artist.html#works">← Back to Selected Works</a>
+    <a href="../artist.html#works">
+      ← Back to Selected Works
+    </a>
     <p>© <span id="current-year">2026</span> RYK!LE</p>
   </footer>
 
@@ -102,9 +174,212 @@
       id: "jung-myself",
       title: "Jung Myself",
       status: "Released",
-      lyrics: ["Someone break my mind","Sounds like I'm dying","Yeah kidding me","Kidding me right","It break me","But I don't care","Break","It break me","I promise my mind","","I promise my mind","I promise I'm not lying","By myself","Yeah I'm","(RYK!LE)","","空かもな 思考内","でも個性の存在","僕は未だに純真","十分それでいい","","I don't hate","My mind","消せない","My mind","捨てれない","My life","I love","My sign","","あって幸い","唯一無二","あって幸い","僕の武器","I don't care who hate me","どうぞ何しろ","","嫌わねぇ","別にええ","好きにせい","You're not","enemy right","But don't break","my mind Ay","純 myself","I love myself","","I don't know","How to tell someone","my reasons","Enemies and haters","I'm gonna ask","Who am I","","You don't know me","You don't know who am I right","That's fine","That's fine yeah","","無理だろ個性無し","不利だぞ意義あり","Call me RYK!LE","Ay 僕は僕のみ","Haterは場違い","短所と個性の間違い","カスとクソの比較要らない","興味ない 愚痴愚痴","","I promise myself","I know there're the haters","They target me right","You don't know me","","I'm not some shit","But I'm just a kid","So what is the best for me","Nah","Just Jung is the best for me","","誰もが一人","一人最初歩き","その都度周りが","遮に来たり","","人生再起無理 Ay","自身の個性売り Ay","カラクリない Ay","On my way Nah","","淡々と加速","僕の思考回路","散々な過去だった","人生の内容","","頭 体 個性","まだ僕の精神蘇生中","舐めるな 人自身","分かるか 僕自身","","You said that my haters","I'm gonna tell you","What I do","You don't know me","You don't know What am I right","That's fine","That's like sh*t yeah","","無理だろ個性無し","自尊心利点あり","Call me RYK!LE","Ay 僕は僕のみ","Haterは場違い","短所と個性の間違い","カスとクソの比較要らない","興味ない 愚痴愚痴","","誰も知らない","個人の心内","またカスみたい","またかボロカスに言うやつら","","淡々と皮肉言うだけかよ","口からビーフなんかねぇよ","そうじゃねえこれボロカスや","愚痴愚痴だなほんまカスや","","Someone break my mind","Sounds like I'm dying","Yeah kidding me","Kidding me right","It break me","But I don't care","Break","It break me","I promise my mind","","純 Jung","純 Jung","純 Jung","純 Jung","","分かるだろ自分自身","人生の主人公 自分自身","惑わされてさ","見失う 自分自身","どこへ自身","行方未だ未知","","これだけ言える","世も末期みたい","クソみたいな世界","お前の居場所なんかない","いや お前が居場所でいい","","Jung Jung Jung Jung"]
+
+      sections: [
+        {
+          title: "Intro",
+          lines: [
+            "Someone break my mind",
+            "Sounds like I'm dying",
+            "Yeah kidding me",
+            "Kidding me right",
+            "It break me",
+            "But I don't care",
+            "Break",
+            "It break me",
+            "I promise my mind",
+            "",
+            "I promise my mind",
+            "I promise I'm not lying",
+            "By myself",
+            "Yeah I'm",
+            "(RYK!LE)"
+          ]
+        },
+
+        {
+          title: "Verse 1",
+          lines: [
+            "空かもな 思考内",
+            "でも個性の存在",
+            "僕は未だに純真",
+            "十分それでいい",
+            "",
+            "I don't hate",
+            "My mind",
+            "消せない",
+            "My mind",
+            "捨てれない",
+            "My life",
+            "I love",
+            "My sign",
+            "",
+            "あって幸い",
+            "唯一無二",
+            "あって幸い",
+            "僕の武器",
+            "I don't care who hate me",
+            "どうぞ何しろ",
+            "",
+            "嫌わねぇ",
+            "別にええ",
+            "好きにせい",
+            "You're not",
+            "enemy right",
+            "But don't break",
+            "my mind Ay",
+            "純 myself",
+            "I love myself"
+          ]
+        },
+
+        {
+          title: "Pre-Chorus",
+          lines: [
+            "I don't know",
+            "How to tell someone",
+            "my reasons",
+            "Enemies and haters",
+            "I'm gonna ask",
+            "Who am I",
+            "",
+            "You don't know me",
+            "You don't know who am I right",
+            "That's fine",
+            "That's fine yeah"
+          ]
+        },
+
+        {
+          title: "Chorus",
+          lines: [
+            "無理だろ個性無し",
+            "不利だぞ意義あり",
+            "Call me RYK!LE",
+            "Ay 僕は僕のみ",
+            "Haterは場違い",
+            "短所と個性の間違い",
+            "カスとクソの比較要らない",
+            "興味ない 愚痴愚痴"
+          ]
+        },
+
+        {
+          title: "Verse 2",
+          lines: [
+            "I promise myself",
+            "I know there're the haters",
+            "They target me right",
+            "You don't know me",
+            "",
+            "I'm not some shit",
+            "But I'm just a kid",
+            "So what is the best for me",
+            "Nah",
+            "Just Jung is the best for me",
+            "",
+            "誰もが一人",
+            "一人最初歩き",
+            "その都度周りが",
+            "遮に来たり",
+            "",
+            "人生再起無理 Ay",
+            "自身の個性売り Ay",
+            "カラクリない Ay",
+            "On my way Nah",
+            "",
+            "淡々と加速",
+            "僕の思考回路",
+            "散々な過去だった",
+            "人生の内容",
+            "",
+            "頭 体 個性",
+            "まだ僕の精神蘇生中",
+            "舐めるな 人自身",
+            "分かるか 僕自身"
+          ]
+        },
+
+        {
+          title: "Chorus 2",
+          lines: [
+            "You said that my haters",
+            "I'm gonna tell you",
+            "What I do",
+            "You don't know me",
+            "You don't know What am I right",
+            "That's fine",
+            "That's like sh*t yeah",
+            "",
+            "無理だろ個性無し",
+            "自尊心利点あり",
+            "Call me RYK!LE",
+            "Ay 僕は僕のみ",
+            "Haterは場違い",
+            "短所と個性の間違い",
+            "カスとクソの比較要らない",
+            "興味ない 愚痴愚痴"
+          ]
+        },
+
+        {
+          title: "Bridge",
+          lines: [
+            "誰も知らない",
+            "個人の心内",
+            "またカスみたい",
+            "またかボロカスに言うやつら",
+            "",
+            "淡々と皮肉言うだけかよ",
+            "口からビーフなんかねぇよ",
+            "そうじゃねえこれボロカスや",
+            "愚痴愚痴だなほんまカスや",
+            "",
+            "Someone break my mind",
+            "Sounds like I'm dying",
+            "Yeah kidding me",
+            "Kidding me right",
+            "It break me",
+            "But I don't care",
+            "Break",
+            "It break me",
+            "I promise my mind"
+          ]
+        },
+        
+        {
+          title: "Last Chorus",
+          lines: [
+            "純 Jung",
+            "純 Jung",
+            "純 Jung",
+            "純 Jung",
+            "",
+            "分かるだろ自分自身",
+            "人生の主人公 自分自身",
+            "惑わされてさ",
+            "見失う 自分自身",
+            "どこへ自身",
+            "行方未だ未知",
+          ]
+        },
+
+        {
+          title: "Outro",
+          lines: [
+            "これだけ言える",
+            "世も末期みたい",
+            "クソみたいな世界",
+            "お前の居場所なんかない",
+            "いや お前が居場所でいい",
+            "",
+            "Jung Jung Jung Jung"
+          ]
+        }
+      ]
     };
   </script>
+
   <script src="../js/lyrics-view.js" defer></script>
 </body>
 </html>
