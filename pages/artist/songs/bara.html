@@ -3,29 +3,116 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f3ef">
 
-  <meta
-    name="description"
-    content="Bara — RYK!LE. 正しさや誤ち、人との関係性、伝えたい本音と表現の難しさを描いた楽曲。"
-  >
+  <meta name="theme-color" content="#f5f3ef">
+  <meta name="description" content="Bara — RYK!LE">
 
   <meta property="og:type" content="music.song">
   <meta property="og:title" content="Bara — RYK!LE">
   <meta
     property="og:description"
-    content="正しさや誤ち、人との関係性、伝えたい本音と表現の難しさを描いた楽曲。"
+    content="伝えたいこと、伝わらないこと。言葉と人との関係の中で、自分の本音を探し続ける楽曲。"
   >
 
   <title>Bara — RYK!LE</title>
 
   <link rel="stylesheet" href="../css/song-detail.css">
+
+  <!-- Lyrics Controls -->
+  <style>
+    .lyrics-view-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .lyrics-view-controls button {
+      min-height: 46px;
+      padding: 9px 24px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink);
+      background: transparent;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .lyrics-view-controls button[aria-pressed="true"] {
+      color: #fff;
+      background: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .lyrics-settings {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .lyrics-settings select {
+      max-width: 100%;
+      min-height: 44px;
+      padding: 8px 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink);
+      background: var(--surface);
+    }
+
+    .lyrics-navigation {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 30px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+
+    .lyrics-navigation button {
+      min-height: 44px;
+      padding: 8px 18px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink);
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .lyrics-navigation button:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .lyrics-navigation p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+      text-align: center;
+    }
+
+    @media (max-width: 480px) {
+      .lyrics-navigation {
+        gap: 8px;
+      }
+
+      .lyrics-navigation button {
+        padding: 8px 12px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
   <!-- HEADER -->
   <header class="song-header">
+
     <a
       class="wordmark"
       href="../artist.html"
@@ -37,13 +124,17 @@
     <a class="back-link" href="../artist.html#works">
       ← Selected Works
     </a>
+
   </header>
 
 
   <main class="song-page">
 
     <!-- HERO -->
-    <section class="song-hero" aria-labelledby="song-title">
+    <section
+      class="song-hero"
+      aria-labelledby="song-title"
+    >
 
       <div class="song-artwork">
         <img
@@ -55,36 +146,27 @@
 
       <div class="song-intro">
 
-        <p class="eyebrow">SINGLE / RYK!LE</p>
+        <p class="eyebrow">
+          <span id="song-status">Released</span> / RYK!LE
+        </p>
 
         <h1 id="song-title">Bara</h1>
 
         <p class="song-description">
-          正しさや誤ち、人との関係性。
+          伝えたいことがうまく言葉にならない。
           <br>
-          伝えたいことが上手く伝わらない葛藤と、
+          周囲から聞こえる声や、すれ違う考え方。
           <br>
-          それでも言葉を探し続ける姿を描いた楽曲。
+          人との関係の中で揺れながらも、
           <br>
-          綺麗事なのか、他人事なのか。
+          自分の本音を伝えようとする姿を描いた楽曲。
           <br>
-          自分と誰かの考え方が重なり合う中で、
+          綺麗に整った言葉だけではなく、
           <br>
-          本音をどう伝えるかを問いかけている。
+          迷いや不器用さも含めて、
           <br>
-          綺麗だけれど尖ったバラのように、
-          <br>
-          表現の中にある矛盾と可能性を描いている。
+          自分らしい伝え方を探していく。
         </p>
-
-        <a
-          class="button button-dark"
-          href="#"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Listen to the track ↗
-        </a>
 
       </div>
 
@@ -99,9 +181,13 @@
 
       <div class="section-heading">
 
-        <p class="section-index">01 / LYRICS</p>
+        <p class="section-index">
+          01 / LYRICS
+        </p>
 
-        <h2 id="lyrics-heading">Lyrics</h2>
+        <h2 id="lyrics-heading">
+          Lyrics
+        </h2>
 
         <p class="section-aside">
           Words, rhythm and expression.
@@ -110,7 +196,7 @@
       </div>
 
 
-      <!-- Lyrics View Controls -->
+      <!-- Display Mode -->
       <div class="lyrics-view-controls">
 
         <button
@@ -118,7 +204,7 @@
           data-view="partial"
           aria-pressed="true"
         >
-          Partial
+          Part
         </button>
 
         <button
@@ -126,57 +212,61 @@
           data-view="full"
           aria-pressed="false"
         >
-          Full
+          Full Lyrics
         </button>
 
       </div>
 
 
-      <!-- Lines Per View -->
+      <!-- Part Selector -->
       <div class="lyrics-settings">
 
-        <label for="line-count">
-          Lines per view
+        <label for="part-select">
+          Select a part
         </label>
 
-        <select id="line-count">
-          <option value="2" selected>2 Lines</option>
-          <option value="3">3 Lines</option>
+        <select id="part-select">
+          <option value="0">Intro</option>
         </select>
 
       </div>
 
 
-      <!-- Lyrics Content -->
+      <!-- Lyrics Display -->
       <div
         id="lyrics-content"
         class="lyrics-content"
         aria-live="polite"
       >
+
         <p class="lyrics-notice">
           歌詞を読み込んでいます。
         </p>
+
       </div>
 
 
-      <!-- Lyrics Navigation -->
+      <!-- Part Navigation -->
       <div class="lyrics-navigation">
 
         <button
           type="button"
-          id="prev-lines"
+          id="prev-part"
           disabled
         >
           ← Previous
         </button>
 
-        <p id="lyrics-progress" aria-live="polite">
-          1 / 16
+        <p
+          id="lyrics-progress"
+          aria-live="polite"
+        >
+          Part 1 / 16
         </p>
 
         <button
           type="button"
-          id="next-lines"
+          id="next-part"
         >
           Next →
         </button>
@@ -194,7 +284,9 @@
 
       <div class="section-heading">
 
-        <p class="section-index">02 / INFORMATION</p>
+        <p class="section-index">
+          02 / INFORMATION
+        </p>
 
         <h2 id="info-heading">
           Track Information
@@ -220,13 +312,10 @@
         </div>
 
         <div>
-          <dt>Status</dt>
-          <dd>Released</dd>
-        </div>
-
-        <div>
           <dt>Credits</dt>
-          <dd>Written, composed and produced by RYK!LE</dd>
+          <dd>
+            Written, composed and produced by RYK!LE
+          </dd>
         </div>
 
       </dl>
@@ -436,7 +525,7 @@
         },
 
         {
-          title: "Build-up 1",
+          title: "Build-up",
           lines: [
             "正し方 Let me know",
             "誤ち We should not",
@@ -484,7 +573,7 @@
         },
 
         {
-          title: "Build-up 2",
+          title: "Build-up",
           lines: [
             "分からない",
             "自分の Mind",
@@ -508,7 +597,7 @@
   </script>
 
 
-  <!-- LYRICS VIEWER -->
+  <!-- Lyrics Viewer -->
   <script src="../js/lyrics-view.js" defer></script>
 
 </body>
