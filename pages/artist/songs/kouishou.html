@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ef">
+  <meta name="description" content="後遺症？ — RYK!LE">
+  <meta property="og:type" content="music.song">
+  <meta property="og:title" content="後遺症？ — RYK!LE">
+  <meta property="og:description" content="「後遺症」という言葉をモチーフに、恐怖や挫折に囚われず、自分の意志で前へ進む姿を描いた楽曲。">
+  <title>後遺症？ — RYK!LE</title>
+  <link rel="stylesheet" href="../css/song-detail.css">
+</head>
+<body>
+  <header class="song-header">
+    <a class="wordmark" href="../artist.html" aria-label="RYK!LE Artist">RYK<span>!</span>LE</a>
+    <a class="back-link" href="../artist.html#works">← Selected Works</a>
+  </header>
+
+  <main class="song-page">
+    <section class="song-hero" aria-labelledby="song-title">
+      <div class="song-artwork">
+        <img src="../../../assets/artwork/kouishou.jpg" alt="後遺症？ artwork" fetchpriority="high">
+      </div>
+
+      <div class="song-intro">
+        <p class="eyebrow">ORIGINAL / RYK!LE</p>
+        <h1 id="song-title">後遺症？</h1>
+        <p class="song-description">「後遺症」という言葉をモチーフに、恐怖や挫折に囚われず、自分の意志で前へ進む姿を描いた楽曲。
+キャッチーなフックと躍動感のあるリズムに乗せ、迷いや不安を乗り越えていくエネルギーを表現。過去に縛られるのではなく、それを力に変えて突き進む意志を込めている。</p>
+        <a class="button button-dark" href="https://soundcloud.com/rykile/m4a?in=rykile/sets/ryk-le&si=f80ba8aa394b4ac78ad1a062df8068d1&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing" target="_blank" rel="noopener noreferrer">Listen to the track ↗</a>
+      </div>
+    </section>
+
+    <section class="song-section lyrics-section" aria-labelledby="lyrics-heading">
+      <div class="section-heading">
+        <p class="section-index">01 / LYRICS</p>
+        <h2 id="lyrics-heading">Lyrics</h2>
+        <p class="section-aside">Words, rhythm and expression.</p>
+      </div>
+
+      <div class="lyrics-controls">
+        <label for="line-count">Lines per view</label>
+        <select id="line-count">
+          <option value="8">8 lines</option>
+          <option value="12" selected>12 lines</option>
+          <option value="16">16 lines</option>
+        </select>
+      </div>
+
+      <div class="lyrics-progress" aria-hidden="true">
+        <span id="lyrics-progress"></span>
+      </div>
+
+      <div id="lyrics-content" class="lyrics-content" aria-live="polite">
+        <p>歌詞は準備中です。</p>
+      </div>
+
+      <div class="lyrics-navigation" id="lyrics-navigation">
+        <button type="button" id="prev-lines" disabled>← Previous</button>
+        <span id="line-count-label">0 / 0</span>
+        <button type="button" id="next-lines" disabled>Next →</button>
+      </div>
+
+      <button type="button" class="view-btn" data-view="full" aria-pressed="false">View full lyrics</button>
+    </section>
+
+    <section class="song-section track-info" aria-labelledby="info-heading">
+      <div class="section-heading">
+        <p class="section-index">02 / INFORMATION</p>
+        <h2 id="info-heading">Track Information</h2>
+      </div>
+
+      <dl>
+        <div><dt>Artist</dt><dd>RYK!LE</dd></div>
+        <div><dt>Title</dt><dd>後遺症？</dd></div>
+        <div><dt>Type</dt><dd>Original</dd></div>
+        <div><dt>Credits</dt><dd>Written, composed and produced by RYK!LE</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="song-footer">
+    <a href="../artist.html#works">← Back to Selected Works</a>
+    <p>© <span id="current-year">2026</span> RYK!LE</p>
+  </footer>
+
+  <script>
+    window.SONG_PAGE = {
+      id: "kouishou",
+      title: "後遺症？",
+      status: "Original",
+      lyrics: []
+    };
+  </script>
+  <script src="../js/lyrics-view.js" defer></script>
+</body>
+</html>
