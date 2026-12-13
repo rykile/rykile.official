@@ -11,310 +11,392 @@
   <title>No Lose — RYK!LE</title>
 
   <link rel="stylesheet" href="../css/song-detail.css">
+
+  <style>
+    .lyrics-view-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .lyrics-view-controls button {
+      cursor: pointer;
+    }
+
+    .lyrics-view-controls button[aria-pressed="true"] {
+      background: #171619;
+      color: #f5f3ef;
+    }
+
+    .lyrics-navigation {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .lyrics-navigation button,
+    .lyrics-settings select {
+      font: inherit;
+    }
+
+    .lyrics-navigation button:disabled,
+    .lyrics-settings select:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .lyrics-settings {
+      margin-bottom: 20px;
+    }
+
+    .lyrics-settings label {
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .lyrics-settings select {
+      max-width: 100%;
+      padding: 10px;
+    }
+
+    .lyrics-progress {
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+  </style>
 </head>
 
 <body>
 
-  <header class="song-header">
-    <a class="wordmark" href="../artist.html" aria-label="RYK!LE Artist">
-      RYK<span>!</span>LE
-    </a>
+<header class="song-header">
+  <a class="wordmark" href="../artist.html" aria-label="RYK!LE Artist">
+    RYK<span>!</span>LE
+  </a>
 
-    <a class="back-link" href="../artist.html#works">
-      ← Selected Works
-    </a>
-  </header>
+  <a class="back-link" href="../artist.html#works">
+    ← Selected Works
+  </a>
+</header>
 
-  <main class="song-page">
+<main class="song-page">
 
-    <!-- HERO -->
-    <section class="song-hero" aria-labelledby="song-title">
+  <section class="song-hero" aria-labelledby="song-title">
 
-      <div class="song-artwork">
-        <img
-          src="../../../assets/artwork/no-lose.jpg"
-          alt="No Lose artwork"
-          fetchpriority="high"
-        >
-      </div>
-
-      <div class="song-intro">
-        <p class="eyebrow">SINGLE / RYK!LE</p>
-
-        <h1 id="song-title">No Lose</h1>
-
-        <p class="song-description">
-          周囲の声や迷いに揺れながらも、
-          自分にとって大切なものを手放さず、
-          前へ進む意志を描いた楽曲。
-          誰かに合わせるために自分を変えるのではなく、
-          自分自身も信じてきたものも失わずに進んでいく。
-          強さとは何か、自分らしさとは何かを問いながら、
-          「何も失わない」という姿勢を表現している。
-        </p>
-
-        <a
-          class="button button-dark"
-          href="https://soundcloud.com/rykile/no-lose?in=rykile/sets/ryk-le&amp;si=ee06eac5398c43dbbe3bf03e7f601cf6&amp;utm_source=clipboard&amp;utm_medium=text&amp;utm_campaign=social_sharing"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Listen to the track ↗
-        </a>
-      </div>
-
-    </section>
-
-
-    <!-- LYRICS -->
-    <section
-      class="song-section lyrics-section"
-      aria-labelledby="lyrics-heading"
-    >
-
-      <div class="section-heading">
-        <p class="section-index">01 / LYRICS</p>
-        <h2 id="lyrics-heading">Lyrics</h2>
-        <p class="section-aside">
-          Words, rhythm and expression.
-        </p>
-      </div>
-
-      <div
-        id="lyrics-content"
-        class="lyrics-content"
-        aria-live="polite"
+    <div class="song-artwork">
+      <img
+        src="../../../assets/artwork/no-lose.jpg"
+        alt="No Lose artwork"
+        fetchpriority="high"
       >
-        <p class="lyrics-notice">歌詞を読み込んでいます。</p>
-      </div>
+    </div>
 
-    </section>
+    <div class="song-intro">
+      <p class="eyebrow">SINGLE / RYK!LE</p>
 
+      <h1 id="song-title">No Lose</h1>
 
-    <!-- TRACK INFORMATION -->
-    <section
-      class="song-section track-info"
-      aria-labelledby="info-heading"
+      <p class="song-description">
+        周囲の声や迷いに揺れながらも、
+        自分にとって大切なものを手放さず、
+        前へ進む意志を描いた楽曲。
+        誰かに合わせるために自分を変えるのではなく、
+        自分自身も信じてきたものも失わずに進んでいく。
+        強さとは何か、自分らしさとは何かを問いながら、
+        「何も失わない」という姿勢を表現している。
+      </p>
+
+      <a
+        class="button button-dark"
+        href="https://soundcloud.com/rykile/no-lose?in=rykile/sets/ryk-le&amp;si=ee06eac5398c43dbbe3bf03e7f601cf6&amp;utm_source=clipboard&amp;utm_medium=text&amp;utm_campaign=social_sharing"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Listen to the track ↗
+      </a>
+    </div>
+
+  </section>
+
+  <section
+    class="song-section lyrics-section"
+    aria-labelledby="lyrics-heading"
+  >
+
+    <div class="section-heading">
+      <p class="section-index">01 / LYRICS</p>
+      <h2 id="lyrics-heading">Lyrics</h2>
+      <p class="section-aside">Words, rhythm and expression.</p>
+    </div>
+
+    <div class="lyrics-view-controls" aria-label="Lyrics display mode">
+      <button
+        type="button"
+        id="part-mode"
+        aria-pressed="true"
+        data-view="partial"
+      >
+        Part
+      </button>
+
+      <button
+        type="button"
+        id="full-mode"
+        aria-pressed="false"
+        data-view="full"
+      >
+        Full Lyrics
+      </button>
+    </div>
+
+    <div class="lyrics-settings">
+      <label for="part-select">Select Section</label>
+      <select id="part-select"></select>
+    </div>
+
+    <div
+      id="lyrics-content"
+      class="lyrics-content"
+      aria-live="polite"
     >
+      <p class="lyrics-notice">歌詞を読み込んでいます。</p>
+    </div>
 
-      <div class="section-heading">
-        <p class="section-index">02 / INFORMATION</p>
-        <h2 id="info-heading">Track Information</h2>
+    <div class="lyrics-navigation">
+      <button type="button" id="prev-part">
+        ← Previous
+      </button>
+
+      <span id="lyrics-progress" class="lyrics-progress">
+        1 / 8
+      </span>
+
+      <button type="button" id="next-part">
+        Next →
+      </button>
+    </div>
+
+  </section>
+
+  <section
+    class="song-section track-info"
+    aria-labelledby="info-heading"
+  >
+
+    <div class="section-heading">
+      <p class="section-index">02 / INFORMATION</p>
+      <h2 id="info-heading">Track Information</h2>
+    </div>
+
+    <dl>
+      <div>
+        <dt>Artist</dt>
+        <dd>RYK!LE</dd>
       </div>
 
-      <dl>
-        <div>
-          <dt>Artist</dt>
-          <dd>RYK!LE</dd>
-        </div>
+      <div>
+        <dt>Title</dt>
+        <dd>No Lose</dd>
+      </div>
 
-        <div>
-          <dt>Title</dt>
-          <dd>No Lose</dd>
-        </div>
+      <div>
+        <dt>Type</dt>
+        <dd>Single</dd>
+      </div>
 
-        <div>
-          <dt>Type</dt>
-          <dd>Single</dd>
-        </div>
+      <div>
+        <dt>Credits</dt>
+        <dd>Written, composed and produced by RYK!LE</dd>
+      </div>
+    </dl>
 
-        <div>
-          <dt>Credits</dt>
-          <dd>Written, composed and produced by RYK!LE</dd>
-        </div>
-      </dl>
+  </section>
 
-    </section>
+</main>
 
-  </main>
+<footer class="song-footer">
+  <a href="../artist.html#works">
+    ← Back to Selected Works
+  </a>
 
+  <p>© <span id="current-year">2026</span> RYK!LE</p>
+</footer>
 
-  <!-- FOOTER -->
-  <footer class="song-footer">
-    <a href="../artist.html#works">
-      ← Back to Selected Works
-    </a>
+<script>
+  window.SONG_PAGE = {
+    id: "no-lose",
+    title: "No Lose",
+    status: "Single",
 
-    <p>© <span id="current-year">2026</span> RYK!LE</p>
-  </footer>
+    sections: [
+      {
+        title: "Intro",
+        lines: [
+          "RYK!LE BEAT",
+          "",
+          "RYK!LE"
+        ]
+      },
 
+      {
+        title: "Verse 1",
+        lines: [
+          "People always look at tags",
+          "中身じゃなく format",
+          "普通っていう word が",
+          "また somebody を cut",
+          "",
+          "I kept trying to explain",
+          "でも響かない rain",
+          "They don't see my soul",
+          "ただの label name",
+          "",
+          "大丈夫",
+          "その声も scripted",
+          "理解じゃなくて",
+          "処理された feeling",
+          "",
+          "Still alive",
+          "Still I write",
+          "壊れても消えない light"
+        ]
+      },
 
-  <!-- SONG DATA -->
-  <script>
-    window.SONG_PAGE = {
-      id: "no-lose",
-      title: "No Lose",
-      status: "Single",
+      {
+        title: "Pre-Chorus",
+        lines: [
+          "I know",
+          "少し歪んだ voice",
+          "言葉だけじゃ簡単には",
+          "上手く届かない noise",
+          "意味なんてない",
+          "",
+          "普通を形には",
+          "まだできない life",
+          "でも heart は",
+          "まだ dying じゃない",
+          "終われない",
+          "",
+          "隠してた感情も",
+          "表に溶けてく",
+          "藻掻いてる裏側",
+          "誰も知らない truth",
+          "",
+          "But I'm still alive",
+          "Still I fight",
+          "壊れても消えない light"
+        ]
+      },
 
-      sections: [
+      {
+        title: "Chorus",
+        lines: [
+          "No lose no lose",
+          "彷徨っても I'm running now",
+          "Nobody reads my mind",
+          "でもまだここにいる",
+          "",
+          "No lose no lose",
+          "壊れそうな midnight",
+          "貼られた label の奥",
+          "Still alive inside",
+          "",
+          "普通じゃなくても",
+          "消えるわけじゃない",
+          "誰かの definition で",
+          "僕は決まらない",
+          "失うものはない",
+          "",
+          "No lose no lose",
+          "震えるこの voice",
+          "理解されてない今も",
+          "変えていく right now"
+        ]
+      },
 
-        {
-          title: "Intro",
-          lines: [
-            "RYK!LE BEAT",
-            "",
-            "RYK!LE"
-          ]
-        },
+      {
+        title: "Verse 2",
+        lines: [
+          "周りの外野達",
+          "role 越しの eyesight",
+          "答えじゃなくて",
+          "形式だけが",
+          "見たいらしい",
+          "",
+          "説明できるやつ",
+          "それが正解みたい",
+          "でも言葉の外にも",
+          "溢れてる my life",
+          "",
+          "But I don't hate people",
+          "それでも知りたい",
+          "違う language の mind",
+          "違う世界の life",
+          "",
+          "怖ささえ",
+          "面白がっていたい",
+          "逃げるより",
+          "触れていたい"
+        ]
+      },
 
-        {
-          title: "Verse 1",
-          lines: [
-            "People always look at tags",
-            "中身じゃなく format",
-            "普通っていう word が",
-            "また somebody を cut",
-            "",
-            "I kept trying to explain",
-            "でも響かない rain",
-            "They don't see my soul",
-            "ただの label name",
-            "",
-            "大丈夫",
-            "その声も scripted",
-            "理解じゃなくて",
-            "処理された feeling"
-            "",
-            "Still alive",
-            "Still I write",
-            "壊れても消えない light",
-          ]
-        },
+      {
+        title: "Bridge",
+        lines: [
+          "壊れた部分だけで",
+          "決められたくない",
+          "見えてないものまで",
+          "ちゃんと知ってほしい",
+          "",
+          "Still I run",
+          "Still I try",
+          "僕はまだここにいたい"
+        ]
+      },
 
-        {
-          title: "Pre-Chorus",
-          lines: [
-            "I know",
-            "少し歪んだ voice",
-            "言葉だけじゃ簡単には",
-            "上手く届かない noise",
-            "意味なんてない"
-            "",
-            "普通を形には",
-            "まだできない life",
-            "でも heart は",
-            "まだ dying じゃない",
-            "終われない",
-            "",
-            "隠してた感情も",
-            "表に溶けてく",
-            "藻掻いてる裏側",
-            "誰も知らない truth",
-            "",
-            "But I'm still alive",
-            "Still I fight",
-            "壊れても消えない light",
-            "",
-          ]
-        },
+      {
+        title: "Final Chorus",
+        lines: [
+          "No lose no lose",
+          "彷徨っても I'm running now",
+          "Nobody reads my mind",
+          "でもまだここにいる",
+          "",
+          "No lose no lose",
+          "壊れそうな midnight",
+          "貼られた label の奥",
+          "Still alive inside",
+          "",
+          "普通じゃなくても",
+          "消えるわけじゃない",
+          "誰かの definition で",
+          "僕は決まらない",
+          "失うものはない",
+          "",
+          "No lose no lose",
+          "震えるこの voice",
+          "理解されてない今も",
+          "変えていく right now"
+        ]
+      },
 
-        {
-          title: "Chorus",
-          lines: [
-            "No lose no lose",
-            "彷徨っても I'm running now",
-            "Nobody reads my mind",
-            "でもまだここにいる",
-            "",
-            "No lose no lose",
-            "壊れそうな midnight",
-            "貼られた label の奥",
-            "Still alive inside",
-            "",
-            "普通じゃなくても",
-            "消えるわけじゃない",
-            "誰かの definition で",
-            "僕は決まらない",
-            "失うものはない",
-            "",
-            "No lose no lose",
-            "震えるこの voice",
-            "理解されてない今も",
-            "変えていく right now"
-          ]
-        },
+      {
+        title: "Outro",
+        lines: [
+          "理解されなくても",
+          "存在は消えないだろ",
+          "",
+          "RYK!LE BEAT"
+        ]
+      }
+    ]
+  };
+</script>
 
-        {
-          title: "Verse 2",
-          lines: [
-            "周りの外野達",
-            "role 越しの eyesight",
-            "答えじゃなくて",
-            "形式だけが",
-            "見たいらしい",
-            "",
-            "説明できるやつ",
-            "それが正解みたい",
-            "でも言葉の外にも",
-            "溢れてる my life",
-            "",
-            "But I don't hate people",
-            "それでも知りたい",
-            "違う language の mind",
-            "違う世界の life"
-            "",
-            "怖ささえ",
-            "面白がっていたい",
-            "逃げるより",
-            "触れていたい",
-          ]
-        },
-
-        {
-          title: "Bridge",
-          lines: [
-            "壊れた部分だけで",
-            "決められたくない",
-            "見えてないものまで",
-            "ちゃんと知ってほしい",
-            "",
-            "Still I run",
-            "Still I try",
-            "僕はまだここにいたい"
-          ]
-        },
-
-        {
-          title: "Final Chorus",
-          lines: [
-            "No lose no lose",
-            "彷徨っても I'm running now",
-            "Nobody reads my mind",
-            "でもまだここにいる",
-            "",
-            "No lose no lose",
-            "壊れそうな midnight",
-            "貼られた label の奥",
-            "Still alive inside",
-            "",
-            "普通じゃなくても",
-            "消えるわけじゃない",
-            "誰かの definition で",
-            "僕は決まらない",
-            "失うものはない",
-            "",
-            "No lose no lose",
-            "震えるこの voice",
-            "理解されてない今も",
-            "変えていく right now"
-          ]
-        },
-
-        {
-          title: "Outro",
-          lines: [
-            "理解されなくても",
-            "存在は消えないだろ",
-            "",
-            "RYK!LE BEAT"
-          ]
-        }
-
-      ]
-    };
-  </script>
-
-  <script src="../js/lyrics-view.js" defer></script>
+<script src="../js/lyrics-view.js?v=2" defer></script>
 
 </body>
 </html>
