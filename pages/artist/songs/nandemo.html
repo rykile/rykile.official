@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ef">
+  <meta name="description" content="なんとでも — RYK!LE">
+  <meta property="og:type" content="music.song">
+  <meta property="og:title" content="なんとでも — RYK!LE">
+  <meta property="og:description" content="周囲からの批判や矛盾した価値観に対する違和感を、ストレートな言葉とラップで描いた楽曲。">
+  <title>なんとでも — RYK!LE</title>
+  <link rel="stylesheet" href="../css/song-detail.css">
+</head>
+<body>
+  <header class="song-header">
+    <a class="wordmark" href="../artist.html" aria-label="RYK!LE Artist">RYK<span>!</span>LE</a>
+    <a class="back-link" href="../artist.html#works">← Selected Works</a>
+  </header>
+
+  <main class="song-page">
+    <section class="song-hero" aria-labelledby="song-title">
+      <div class="song-artwork">
+        <img src="../../../assets/artwork/nantodemo.jpg" alt="なんとでも artwork" fetchpriority="high">
+      </div>
+
+      <div class="song-intro">
+        <p class="eyebrow">ORIGINAL / RYK!LE</p>
+        <h1 id="song-title">なんとでも</h1>
+        <p class="song-description">周囲からの批判や矛盾した価値観に対する違和感を、ストレートな言葉とラップで描いた楽曲。
+他人の意見に振り回されず、自分の考えを持つこと。そして反発するだけでなく、言葉や物事の本質を冷静に見つめること。「なんとでも言えるさ」という言葉に、外野の声に左右されず自分を見失わない意志を込めている。</p>
+        <a class="button button-dark" href="https://soundcloud.com/rykile/m2fyp8wew7nb?si=cdd2b2638a8f40fe9ab428eeb4e4b883&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing" target="_blank" rel="noopener noreferrer">Listen to the track ↗</a>
+      </div>
+    </section>
+
+    <section class="song-section lyrics-section" aria-labelledby="lyrics-heading">
+      <div class="section-heading">
+        <p class="section-index">01 / LYRICS</p>
+        <h2 id="lyrics-heading">Lyrics</h2>
+        <p class="section-aside">Words, rhythm and expression.</p>
+      </div>
+
+      <div class="lyrics-controls">
+        <label for="line-count">Lines per view</label>
+        <select id="line-count">
+          <option value="8">8 lines</option>
+          <option value="12" selected>12 lines</option>
+          <option value="16">16 lines</option>
+        </select>
+      </div>
+
+      <div class="lyrics-progress" aria-hidden="true">
+        <span id="lyrics-progress"></span>
+      </div>
+
+      <div id="lyrics-content" class="lyrics-content" aria-live="polite">
+        <p>歌詞は準備中です。</p>
+      </div>
+
+      <div class="lyrics-navigation" id="lyrics-navigation">
+        <button type="button" id="prev-lines" disabled>← Previous</button>
+        <span id="line-count-label">0 / 0</span>
+        <button type="button" id="next-lines" disabled>Next →</button>
+      </div>
+
+      <button type="button" class="view-btn" data-view="full" aria-pressed="false">View full lyrics</button>
+    </section>
+
+    <section class="song-section track-info" aria-labelledby="info-heading">
+      <div class="section-heading">
+        <p class="section-index">02 / INFORMATION</p>
+        <h2 id="info-heading">Track Information</h2>
+      </div>
+
+      <dl>
+        <div><dt>Artist</dt><dd>RYK!LE</dd></div>
+        <div><dt>Title</dt><dd>なんとでも</dd></div>
+        <div><dt>Type</dt><dd>Original</dd></div>
+        <div><dt>Credits</dt><dd>Written, composed and produced by RYK!LE</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="song-footer">
+    <a href="../artist.html#works">← Back to Selected Works</a>
+    <p>© <span id="current-year">2026</span> RYK!LE</p>
+  </footer>
+
+  <script>
+    window.SONG_PAGE = {
+      id: "nandemo",
+      title: "なんとでも",
+      status: "Original",
+      lyrics: []
+    };
+  </script>
+  <script src="../js/lyrics-view.js" defer></script>
+</body>
+</html>
