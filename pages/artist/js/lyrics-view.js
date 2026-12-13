@@ -3,16 +3,14 @@
 /*
  * RYK!LE — Section-based Lyrics Viewer
  *
- * Expected data:
- *
+ * Expected:
  * window.SONG_PAGE = {
- *   id: "bara",
  *   title: "Bara",
  *   status: "Released",
  *   sections: [
  *     {
  *       title: "Verse 1",
- *       lines: ["line 1", "line 2", ""]
+ *       lines: ["line 1", "line 2"]
  *     }
  *   ]
  * };
@@ -26,12 +24,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const statusElement = document.getElementById("song-status");
   const yearElement = document.getElementById("current-year");
 
-  const partialButton = document.querySelector('[data-view="partial"]');
+  const partButton = document.querySelector('[data-view="partial"]');
   const fullButton = document.querySelector('[data-view="full"]');
 
-  const lineCountSelect = document.getElementById("line-count");
-  const prevButton = document.getElementById("prev-lines");
-  const nextButton = document.getElementById("next-lines");
+  const partSelect = document.getElementById("part-select");
+  const prevButton = document.getElementById("prev-part");
+  const nextButton = document.getElementById("next-part");
   const progressElement = document.getElementById("lyrics-progress");
 
   if (!lyricsContent) {
@@ -40,7 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ----------------------------------------
-  // Basic page information
+  // Page information
   // ----------------------------------------
 
   if (titleElement && typeof song.title === "string") {
@@ -56,40 +54,37 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ----------------------------------------
-  // Lyrics data
+  // Normalize sections
   // ----------------------------------------
 
   const sections = Array.isArray(song.sections)
-    ? song.sections.filter(
-        section =>
+    ? song.sections
+        .filter(section =>
           section &&
           typeof section === "object" &&
           !Array.isArray(section)
-      )
+        )
+        .map((section, index) => ({
+          title:
+            typeof section.title === "string" &&
+            section.title.trim()
+              ? section.title
+              : `Part ${index + 1}`,
+
+          lines: Array.isArray(section.lines)
+            ? section.lines.map(line =>
+                typeof line === "string" ? line : ""
+              )
+            : []
+        }))
     : [];
 
-  const normalizedSections = sections.map((section, index) => ({
-    title:
-      typeof section.title === "string" &&
-      section.title.trim()
-        ? section.title
-        : `Part ${index + 1}`,
-
-    lines: Array.isArray(section.lines)
-      ? section.lines.map(line =>
-          typeof line === "string" ? line : ""
-        )
-      : []
-  }));
-
   // ----------------------------------------
-  // Viewer state
+  // State
   // ----------------------------------------
 
   let viewMode = "partial";
-  let linesPerPage = 2;
-  let currentSectionIndex = 0;
-  let currentLineIndex = 0;
+  let currentPart = 0;
 
   // ----------------------------------------
   // Notice
@@ -97,6 +92,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function showNotice(message) {
     const notice = document.createElement("p");
+
     notice.className = "lyrics-notice";
     notice.textContent = message;
 
@@ -113,13 +109,20 @@ document.addEventListener("DOMContentLoaded", () => {
     if (nextButton) {
       nextButton.disabled = true;
     }
+
+    if (partSelect) {
+      partSelect.disabled = true;
+    }
   }
 
   // ----------------------------------------
-  // Create section heading
+  // Create section
   // ----------------------------------------
 
-  function createSectionHeading(section, index) {
+  function createSection(section, index) {
+    const wrapper = document.createElement("section");
+    wrapper.className = "lyrics-part";
+
     const heading = document.createElement("div");
     heading.className = "lyrics-part-heading";
 
@@ -133,68 +136,43 @@ document.addEventListener("DOMContentLoaded", () => {
 
     heading.append(number, title);
 
-    return heading;
+    const content = document.createElement("div");
+    content.className = "lyrics-part-content";
+
+    section.lines.forEach(line => {
+      const lyricLine = document.createElement("span");
+
+      lyricLine.className = "lyrics-line";
+      lyricLine.textContent = line;
+
+      content.appendChild(lyricLine);
+    });
+
+    wrapper.append(heading, content);
+
+    return wrapper;
   }
 
   // ----------------------------------------
-  // Create lyric line
+  // Populate part selector
   // ----------------------------------------
 
-  function createLyricLine(line) {
-    const lyricLine = document.createElement("span");
-    lyricLine.className = "lyrics-line";
-    lyricLine.textContent = line;
+  function populatePartSelect() {
+    if (!partSelect) return;
 
-    return lyricLine;
-  }
+    partSelect.replaceChildren();
 
-  // ----------------------------------------
-  // Calculate current section line count
-  // ----------------------------------------
+    sections.forEach((section, index) => {
+      const option = document.createElement("option");
 
-  function getCurrentLines() {
-    const section = normalizedSections[currentSectionIndex];
+      option.value = String(index);
+      option.textContent =
+        `${String(index + 1).padStart(2, "0")} / ${section.title}`;
 
-    return section ? section.lines : [];
-  }
+      partSelect.appendChild(option);
+    });
 
-  // ----------------------------------------
-  // Calculate section navigation
-  // ----------------------------------------
-
-  function getTotalPages() {
-    if (viewMode === "full") {
-      return 1;
-    }
-
-    const lines = getCurrentLines();
-
-    return Math.max(
-      1,
-      Math.ceil(lines.length / linesPerPage)
-    );
-  }
-
-  function getCurrentPage() {
-    return Math.floor(currentLineIndex / linesPerPage) + 1;
-  }
-
-  function clampCurrentLine() {
-    const lines = getCurrentLines();
-
-    if (lines.length === 0) {
-      currentLineIndex = 0;
-      return;
-    }
-
-    const maxStart =
-      Math.floor((lines.length - 1) / linesPerPage) *
-      linesPerPage;
-
-    currentLineIndex = Math.max(
-      0,
-      Math.min(currentLineIndex, maxStart)
-    );
+    partSelect.value = String(currentPart);
   }
 
   // ----------------------------------------
@@ -202,55 +180,27 @@ document.addEventListener("DOMContentLoaded", () => {
   // ----------------------------------------
 
   function renderLyrics() {
-    if (normalizedSections.length === 0) {
+    if (sections.length === 0) {
       showNotice("歌詞は準備中です。");
       return;
     }
 
-    clampCurrentLine();
-
     const fragment = document.createDocumentFragment();
 
-    normalizedSections.forEach((section, sectionIndex) => {
-      const wrapper = document.createElement("section");
-      wrapper.className = "lyrics-part";
-
-      wrapper.appendChild(
-        createSectionHeading(section, sectionIndex)
-      );
-
-      const content = document.createElement("div");
-      content.className = "lyrics-part-content";
-
-      const lines = section.lines;
-
-      let visibleLines;
-
-      if (viewMode === "full") {
-        visibleLines = lines;
-      } else if (sectionIndex === currentSectionIndex) {
-        visibleLines = lines.slice(
-          currentLineIndex,
-          currentLineIndex + linesPerPage
+    if (viewMode === "full") {
+      sections.forEach((section, index) => {
+        fragment.appendChild(
+          createSection(section, index)
         );
-      } else {
-        visibleLines = [];
-      }
-
-      visibleLines.forEach(line => {
-        content.appendChild(createLyricLine(line));
       });
-
-      if (
-        viewMode === "partial" &&
-        sectionIndex !== currentSectionIndex
-      ) {
-        wrapper.classList.add("lyrics-part-hidden");
-      }
-
-      wrapper.appendChild(content);
-      fragment.appendChild(wrapper);
-    });
+    } else {
+      fragment.appendChild(
+        createSection(
+          sections[currentPart],
+          currentPart
+        )
+      );
+    }
 
     lyricsContent.replaceChildren(fragment);
 
@@ -258,124 +208,80 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ----------------------------------------
-  // Update navigation controls
+  // Update controls
   // ----------------------------------------
 
   function updateControls() {
-    const lines = getCurrentLines();
-    const totalPages = getTotalPages();
-    const currentPage = getCurrentPage();
+    const isPartial = viewMode === "partial";
 
-    const isFirstPage =
-      currentSectionIndex === 0 &&
-      currentLineIndex === 0;
-
-    const isLastPage =
-      currentSectionIndex === normalizedSections.length - 1 &&
-      (
-        viewMode === "full" ||
-        currentPage >= totalPages
-      );
-
-    if (prevButton) {
-      prevButton.disabled =
-        viewMode === "full" || isFirstPage;
-    }
-
-    if (nextButton) {
-      nextButton.disabled =
-        viewMode === "full" || isLastPage;
-    }
-
-    if (progressElement) {
-      if (viewMode === "full") {
-        progressElement.textContent =
-          `${normalizedSections.length} Sections`;
-      } else {
-        progressElement.textContent =
-          `Section ${currentSectionIndex + 1} / ` +
-          `${normalizedSections.length} — ` +
-          `Page ${currentPage} / ${totalPages}`;
-      }
-    }
-
-    if (partialButton) {
-      partialButton.setAttribute(
+    if (partButton) {
+      partButton.setAttribute(
         "aria-pressed",
-        String(viewMode === "partial")
+        String(isPartial)
       );
     }
 
     if (fullButton) {
       fullButton.setAttribute(
         "aria-pressed",
-        String(viewMode === "full")
+        String(!isPartial)
       );
     }
 
-    if (lineCountSelect) {
-      lineCountSelect.disabled = viewMode === "full";
+    if (partSelect) {
+      partSelect.disabled = !isPartial;
+      partSelect.value = String(currentPart);
+    }
+
+    if (prevButton) {
+      prevButton.disabled =
+        !isPartial || currentPart === 0;
+    }
+
+    if (nextButton) {
+      nextButton.disabled =
+        !isPartial ||
+        currentPart >= sections.length - 1;
+    }
+
+    if (progressElement) {
+      progressElement.textContent = isPartial
+        ? `Part ${currentPart + 1} / ${sections.length}`
+        : `Full Lyrics — ${sections.length} Parts`;
     }
   }
 
   // ----------------------------------------
-  // Move to previous page / section
+  // Change part
   // ----------------------------------------
 
-  function movePrevious() {
-    if (viewMode === "full") {
-      return;
-    }
+  function selectPart(index) {
+    if (!Number.isInteger(index)) return;
+    if (index < 0 || index >= sections.length) return;
 
-    if (currentLineIndex >= linesPerPage) {
-      currentLineIndex -= linesPerPage;
-    } else if (currentSectionIndex > 0) {
-      currentSectionIndex--;
-
-      const previousLines = getCurrentLines();
-
-      currentLineIndex =
-        Math.max(
-          0,
-          Math.floor(
-            Math.max(0, previousLines.length - 1) /
-            linesPerPage
-          ) * linesPerPage
-        );
-    }
+    currentPart = index;
 
     renderLyrics();
   }
 
-  // ----------------------------------------
-  // Move to next page / section
-  // ----------------------------------------
+  function previousPart() {
+    if (viewMode !== "partial") return;
 
-  function moveNext() {
-    if (viewMode === "full") {
-      return;
+    if (currentPart > 0) {
+      selectPart(currentPart - 1);
     }
+  }
 
-    const lines = getCurrentLines();
+  function nextPart() {
+    if (viewMode !== "partial") return;
 
-    if (
-      currentLineIndex + linesPerPage <
-      lines.length
-    ) {
-      currentLineIndex += linesPerPage;
-    } else if (
-      currentSectionIndex <
-      normalizedSections.length - 1
-    ) {
-      currentSectionIndex++;
-      currentLineIndex = 0;
+    if (currentPart < sections.length - 1) {
+      selectPart(currentPart + 1);
     }
-
-    renderLyrics();
   }
 
   // ----------------------------------------
-  // Partial / Full mode
+  // View mode
   // ----------------------------------------
 
   function setViewMode(mode) {
@@ -388,8 +294,12 @@ document.addEventListener("DOMContentLoaded", () => {
     renderLyrics();
   }
 
-  if (partialButton) {
-    partialButton.addEventListener("click", () => {
+  // ----------------------------------------
+  // Event listeners
+  // ----------------------------------------
+
+  if (partButton) {
+    partButton.addEventListener("click", () => {
       setViewMode("partial");
     });
   }
@@ -400,49 +310,29 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // ----------------------------------------
-  // Lines per page
-  // ----------------------------------------
-
-  if (lineCountSelect) {
-    const initialValue = Number(lineCountSelect.value);
-
-    if (
-      initialValue === 2 ||
-      initialValue === 3
-    ) {
-      linesPerPage = initialValue;
-    }
-
-    lineCountSelect.addEventListener("change", () => {
-      const value = Number(lineCountSelect.value);
-
-      if (value !== 2 && value !== 3) {
-        return;
-      }
-
-      linesPerPage = value;
-      currentLineIndex = 0;
-
-      renderLyrics();
+  if (partSelect) {
+    partSelect.addEventListener("change", () => {
+      selectPart(Number(partSelect.value));
     });
   }
 
-  // ----------------------------------------
-  // Previous / Next
-  // ----------------------------------------
-
   if (prevButton) {
-    prevButton.addEventListener("click", movePrevious);
+    prevButton.addEventListener("click", previousPart);
   }
 
   if (nextButton) {
-    nextButton.addEventListener("click", moveNext);
+    nextButton.addEventListener("click", nextPart);
   }
 
   // ----------------------------------------
-  // Initial render
+  // Initialize
   // ----------------------------------------
 
+  if (sections.length === 0) {
+    showNotice("歌詞は準備中です。");
+    return;
+  }
+
+  populatePartSelect();
   renderLyrics();
 });
