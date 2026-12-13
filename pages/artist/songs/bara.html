@@ -39,8 +39,6 @@
       </p>
 
     </header>
-
-
     <!-- Lyrics -->
     <section class="song-section lyrics-section"
       aria-labelledby="lyrics-heading">
@@ -52,10 +50,61 @@
           Words, rhythm and expression.
         </p>
       </div>
-      <div id="lyrics-content" class="lyrics-content">
-        <p class="lyrics-notice">歌詞を読み込んでいます。</p>
+      
+      <!-- Display Settings -->
+      <div class="lyrics-controls">
+        
+        <div class="view-switch">
+          <button class="view-btn active"
+            data-view="partial"
+            aria-pressed="true">
+            Partial
+          </button>
+          
+          <button class="view-btn"
+            data-view="full"
+            aria-pressed="false">
+            Full
+          </button>
+        </div>
+        
+        <label class="line-setting">
+          Lines
+          
+          <select id="line-count">
+            <option value="2">2 Lines</option>
+            <option value="3">3 Lines</option>
+          </select>
+        </label>
+      
       </div>
 
+  <!-- Lyrics Display -->
+  <div class="lyrics-box">
+    <div id="lyrics-content"
+         class="lyrics-content"
+         aria-live="polite">
+      <p class="lyrics-notice">歌詞を読み込んでいます。</p>
+    </div>
+  </div>
+
+  <!-- Partial Navigation -->
+  <div id="lyrics-navigation"
+       class="lyrics-navigation">
+
+    <button id="prev-lines" disabled>
+      ← Previous
+    </button>
+
+    <span id="lyrics-progress">1 / 1</span>
+
+    <button id="next-lines">
+      Next →
+    </button>
+
+  </div>
+
+</section>
       <!-- Display Settings -->
       <div class="lyrics-controls">
 
@@ -167,18 +216,18 @@
     </footer>
 
   </main>
-
+  
   <!-- SONG DATA -->
   <script>
-    window.SONG_PAGE = {
-      id: "bara",
-      title: "Bara"
-      status: "Original",
-      const bara = {
-      title: "RYK!LE — Bara",
-      
-      sections: [
-        {
+  window.SONG_PAGE = {
+    id: "bara",
+    title: "Bara",
+    status: "Released",
+    
+    sections: [
+      // ここに先ほどのsections配列を
+      // IntroからOutroまでそのまま配置
+
           name: "Intro",
           lyrics: [
             "RYK!LE BEAT"
@@ -268,7 +317,7 @@
             "Yea..?",
             "他人事？",
             "違うよ",
-            綺麗事？",
+            "綺麗事？",
             "じゃないよ",
             "It’s not",
             "It’s not",
