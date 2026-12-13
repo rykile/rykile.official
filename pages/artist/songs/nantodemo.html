@@ -9,23 +9,34 @@
   <meta property="og:title" content="なんとでも — RYK!LE">
   <meta property="og:description" content="周囲からの批判や矛盾した価値観に対する違和感を、ストレートな言葉とラップで描いた楽曲。">
   <title>なんとでも — RYK!LE</title>
+
   <link rel="stylesheet" href="../css/song-detail.css">
 </head>
+
 <body>
   <header class="song-header">
-    <a class="wordmark" href="../artist.html" aria-label="RYK!LE Artist">RYK<span>!</span>LE</a>
-    <a class="back-link" href="../artist.html#works">← Selected Works</a>
+    <a class="wordmark" href="../artist.html" aria-label="RYK!LE Artist">
+      RYK<span>!</span>LE
+    </a>
+    <a class="back-link" href="../artist.html#works">
+      ← Selected Works
+    </a>
   </header>
 
   <main class="song-page">
     <section class="song-hero" aria-labelledby="song-title">
       <div class="song-artwork">
-        <img src="../../../assets/artwork/nantodemo.jpg" alt="なんとでも artwork" fetchpriority="high">
+        <img
+          src="../../../assets/artwork/nantodemo.jpg"
+          alt="なんとでも artwork"
+          fetchpriority="high"
+        >
       </div>
 
       <div class="song-intro">
         <p class="eyebrow">ORIGINAL / RYK!LE</p>
         <h1 id="song-title">なんとでも</h1>
+
         <p class="song-description">
           周囲からの批判や矛盾した価値観に対する違和感を、
           <br>
@@ -37,20 +48,24 @@
           <br>
           「なんとでも言えるさ」という言葉に、
           <br>
-          外野の声に左右されず自分を見失わない意志を込めている。</p>
-        <a class="button button-dark"
-          href="https://soundcloud.com/rykile/
-          m2fyp8wew7nb?si=cdd2b2638a8f40fe9ab428eeb4e4b883&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing"
+          外野の声に左右されず自分を見失わない意志を込めている。
+        </p>
+
+        <a
+          class="button button-dark"
+          href="https://soundcloud.com/rykile/m2fyp8wew7nb?si=cdd2b2638a8f40fe9ab428eeb4e4b883&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing"
           target="_blank"
-          rel="noopener noreferrer">
+          rel="noopener noreferrer"
+        >
           Listen to the track ↗
         </a>
       </div>
     </section>
 
-        <section class="song-section lyrics-section"
-      aria-labelledby="lyrics-heading">
-      
+    <section
+      class="song-section lyrics-section"
+      aria-labelledby="lyrics-heading"
+    >
       <div class="section-heading">
         <p class="section-index">01 / LYRICS</p>
         <h2 id="lyrics-heading">Lyrics</h2>
@@ -58,45 +73,93 @@
           Words, rhythm and expression.
         </p>
       </div>
-      
-      <div id="lyrics-content" class="lyrics-content">
+
+      <div class="lyrics-view-controls" aria-label="Lyrics display mode">
+        <button
+          type="button"
+          class="view-btn"
+          id="part-mode"
+          data-view="part"
+          aria-pressed="true"
+        >
+          Part
+        </button>
+
+        <button
+          type="button"
+          class="view-btn"
+          id="full-mode"
+          data-view="full"
+          aria-pressed="false"
+        >
+          Full Lyrics
+        </button>
+      </div>
+
+      <div class="lyrics-settings">
+        <label for="part-select">Section</label>
+        <select id="part-select"></select>
+      </div>
+
+      <div
+        id="lyrics-content"
+        class="lyrics-content"
+        aria-live="polite"
+      >
         <p class="lyrics-notice">歌詞を読み込んでいます。</p>
       </div>
-      
+
       <div class="lyrics-progress" aria-hidden="true">
         <span id="lyrics-progress"></span>
       </div>
 
-      <div id="lyrics-content" class="lyrics-content" aria-live="polite">
-        <p>歌詞は準備中です。</p>
-      </div>
-
       <div class="lyrics-navigation" id="lyrics-navigation">
-        <button type="button" id="prev-lines" disabled>← Previous</button>
-        <span id="line-count-label">0 / 0</span>
-        <button type="button" id="next-lines" disabled>Next →</button>
-      </div>
+        <button type="button" id="prev-part" disabled>
+          ← Previous
+        </button>
 
-      <button type="button" class="view-btn" data-view="full" aria-pressed="false">View full lyrics</button>
+        <span id="part-count-label">1 / 12</span>
+
+        <button type="button" id="next-part">
+          Next →
+        </button>
+      </div>
     </section>
 
-    <section class="song-section track-info" aria-labelledby="info-heading">
+    <section
+      class="song-section track-info"
+      aria-labelledby="info-heading"
+    >
       <div class="section-heading">
         <p class="section-index">02 / INFORMATION</p>
         <h2 id="info-heading">Track Information</h2>
       </div>
 
       <dl>
-        <div><dt>Artist</dt><dd>RYK!LE</dd></div>
-        <div><dt>Title</dt><dd>なんとでも</dd></div>
-        <div><dt>Type</dt><dd>Original</dd></div>
-        <div><dt>Credits</dt><dd>Written, composed and produced by RYK!LE</dd></div>
+        <div>
+          <dt>Artist</dt>
+          <dd>RYK!LE</dd>
+        </div>
+        <div>
+          <dt>Title</dt>
+          <dd>なんとでも</dd>
+        </div>
+        <div>
+          <dt>Type</dt>
+          <dd>Original</dd>
+        </div>
+        <div>
+          <dt>Credits</dt>
+          <dd>Written, composed and produced by RYK!LE</dd>
+        </div>
       </dl>
     </section>
   </main>
 
   <footer class="song-footer">
-    <a href="../artist.html#works">← Back to Selected Works</a>
+    <a href="../artist.html#works">
+      ← Back to Selected Works
+    </a>
     <p>© <span id="current-year">2026</span> RYK!LE</p>
   </footer>
 
@@ -105,9 +168,212 @@
       id: "nandemo",
       title: "なんとでも",
       status: "Original",
-      lyrics: ["末期だな","この末期な世の中","周りしょうもない","ディスばかり","頭に過ぎりがち","くそうるさい","愚痴愚痴","とりま言わしとき","なんとでも","","辻褄合ったり","合わなかったり","無理無理","愚痴愚痴","無視無視","はよバチ当たりな","単純に無意味じゃん","It's F**kin' クソガキやな","何が言いたい","Feel 脳筋バカ","","知らんがどうこう強制され","思うしかないぞ 朽ちてけ","指図やらごちゃごちゃうるせぇよ","従ってるやつ 大抵知らねえよ","単純にどうこう問答無用","無駄口やかましい","口出しなしだろ","外野からボロクソ","これお前だろ","苦く味わう","他者の Hates","","なかなかだな","腐り方が","やっぱりどうこう","言ってるやつら","どうちゃこうちゃら","言いたい放題","嘲笑ってろ","上から目線か","分かってねえな","逆に黙れないんだな","","ゴリ押し","ボロクソいっときゃなんだ","自分が有利","矛盾みたいだけど","バカみたい","自分視点だけみてて","何が言いたい","やばくしか","聞こえない","","なんとでも","なんとでも","言えるさ","なんとでも","なんとでも","言えるさ","外野ごとき","I Don't Care","そんなもん","知らねえ","外野とか","うるせえやつは","すぐさま取っ払いな","","末期だな","ひとまず考えようか","Ay Ay Ay","今増えてんのは他事","客観的視点ないの何なの","","反論を振ったり","振らなかったり","論理的な話","それどっち","早く説きたい","未だ分からない","反論とかしたい","僕は Calm Down","ここでしとくか","Maybe I'm Not Sure","","落ち着こ","とんとん拍子で","まとめよう","言いたいことが","あるのは分かるが","結局なにがいいたいのか","あやふやなやつ","大抵分からねえよ","説明不足かよ","","バラバラ辻褄","やっぱりぐちゃぐちゃ","まとめて言えや","何を聞いてた","話聞けや","主観一点だけか","客観視しろや","言ったこと無駄じゃん","意味とはなんや","逆に分からないんかな","","ゴリ押し","ボロクソいっときゃなんだ","自分が有利","矛盾みたいだけど","バカみたい","自分視点だけみてて","何が言いたい","やばくしか","聞こえない","","なんとでも","なんとでも","言えるさ","なんとでも","なんとでも","言えるさ","外野ごとき","I Don't Care","そんなもん","知らねえ","外野とか","うるせえやつは","すぐさま取っ払いな","","Yo Yo","なんとでもいえるだろ","Yo Yo","なんとでもいえるだろ","なんとでも なんとでも","外野とかうるせえやつは","すぐさま取っ払いな","Ay Ay"]
+
+      sections: [
+        {
+          title: "Intro",
+          lines: [
+            "RYK!LE BEAT"
+          ]
+        },
+
+        {
+          title: "Verse 1",
+          lines: [
+            "末期だな",
+            "この末期な世の中",
+            "周りしょうもない",
+            "ディスばかり",
+            "頭に過ぎりがち",
+            "くそうるさい",
+            "愚痴愚痴？",
+            "とりま言わしとき？",
+            "なんとでも"
+          ]
+        },
+
+        {
+          title: "Verse 2",
+          lines: [
+            "辻褄合ったり",
+            "合わなかったり",
+            "無理無理",
+            "愚痴愚痴",
+            "無視無視",
+            "はよバチ当たりな",
+            "単純に無意味じゃん",
+            "It's F**kin' クソガキやな",
+            "何が言いたい",
+            "Feel 脳筋バカ",
+            "",
+            "知らんがどうこう強制され",
+            "思うしかないぞ？朽ちてけ",
+            "指図やらごちゃごちゃうるせぇよ",
+            "従ってるやつ？大抵知らねえよ",
+            "単純にどうこう問答無用",
+            "無駄口やかましい",
+            "口出しなしだろ",
+            "外野からボロクソ",
+            "「これお前だろ」",
+            "苦く味わう",
+            "他者の Hates"
+          ]
+        },
+
+        {
+          title: "Verse 3",
+          lines: [
+            "なかなかだな",
+            "腐り方が",
+            "やっぱりどうこう",
+            "言ってるやつら",
+            "どうちゃこうちゃら",
+            "言いたい放題",
+            "嘲笑ってろ",
+            "上から目線か",
+            "分かってねえな",
+            "逆に黙れないんだな"
+          ]
+        },
+
+        {
+          title: "Pre-Chorus",
+          lines: [
+            "ゴリ押し？",
+            "ボロクソいっときゃなんだ",
+            "「自分が有利」",
+            "矛盾みたいだけど",
+            "バカみたい",
+            "自分視点だけみてて",
+            "何が言いたい？",
+            "やばくしか",
+            "聞こえない"
+          ]
+        },
+
+        {
+          title: "Chorus",
+          lines: [
+            "なんとでも",
+            "なんとでも",
+            "言えるさ",
+            "なんとでも",
+            "なんとでも",
+            "言えるさ",
+            "外野ごとき",
+            "I Don't Care",
+            "そんなもん",
+            "知らねえ",
+            "外野とか",
+            "うるせえやつは",
+            "すぐさま取っ払いな"
+          ]
+        },
+
+        {
+          title: "Verse 4",
+          lines: [
+            "末期だな",
+            "ひとまず考えようか",
+            "Ay Ay Ay..",
+            "今増えてんのは他事",
+            "客観的視点ないの何なの"
+          ]
+        },
+
+        {
+          title: "Verse 5",
+          lines: [
+            "反論を振ったり",
+            "振らなかったり",
+            "論理的な話？",
+            "それどっち？",
+            "早く説きたい",
+            "未だ分からない",
+            "反論とかしたい？",
+            "僕は Calm Down",
+            "ここでしとくか",
+            "Maybe I'm Not Sure"
+          ]
+        },
+
+        {
+          title: "Bridge",
+          lines: [
+            "落ち着こ",
+            "とんとん拍子で",
+            "まとめよう",
+            "言いたいことが",
+            "あるのは分かるが",
+            "結局なにがいいたいのか",
+            "あやふやなやつ？",
+            "大抵分からねえよ",
+            "「説明不足かよ？」"
+          ]
+        },
+
+        {
+          title: "Verse 6",
+          lines: [
+            "バラバラ辻褄",
+            "やっぱりぐちゃぐちゃ",
+            "「まとめて言えや」",
+            "何を聞いてた？",
+            "「話聞けや」",
+            "主観一点だけか？",
+            "客観視しろや",
+            "言ったこと無駄じゃん",
+            "意味とはなんや",
+            "逆に分からないんかな？"
+          ]
+        },
+
+        {
+          title: "Chorus 2",
+          lines: [
+            "ゴリ押し？",
+            "ボロクソいっときゃなんだ",
+            "「自分が有利」",
+            "矛盾みたいだけど",
+            "バカみたい",
+            "自分視点だけみてて",
+            "何が言いたい？",
+            "やばくしか",
+            "聞こえない",
+            "",
+            "なんとでも",
+            "なんとでも",
+            "言えるさ",
+            "なんとでも",
+            "なんとでも",
+            "言えるさ",
+            "外野ごとき",
+            "I Don't Care",
+            "そんなもん",
+            "知らねえ",
+            "外野とか",
+            "うるせえやつは",
+            "すぐさま取っ払いな"
+          ]
+        },
+
+        {
+          title: "Outro",
+          lines: [
+            "Yo Yo",
+            "なんとでもいえるだろ",
+            "Yo Yo",
+            "なんとでもいえるだろ",
+            "なんとでも なんとでも",
+            "外野とかうるせえやつは",
+            "すぐさま取っ払いな",
+            "Ay Ay"
+          ]
+        }
+      ]
     };
   </script>
+
   <script src="../js/lyrics-view.js" defer></script>
 </body>
 </html>
