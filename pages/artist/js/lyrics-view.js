@@ -1,19 +1,19 @@
 "use strict";
 
 /*
- * RYK!LE — Section-based lyrics viewer
+ * RYK!LE — Section-based Lyrics Viewer
  *
- * Each song page defines window.SONG_PAGE:
- * {
- *   title: "...",
- *   status: "...",
+ * Expected data:
+ * window.SONG_PAGE = {
+ *   title: "Song Title",
+ *   status: "Single",
  *   sections: [
  *     {
  *       title: "Verse 1",
  *       lines: ["line 1", "line 2", ""]
  *     }
  *   ]
- * }
+ * };
  */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -24,36 +24,47 @@ document.addEventListener("DOMContentLoaded", () => {
   const statusElement = document.getElementById("song-status");
   const yearElement = document.getElementById("current-year");
 
-  if (!lyricsContent) return;
+  if (!lyricsContent) {
+    console.warn("[Lyrics Viewer] #lyrics-content was not found.");
+    return;
+  }
 
-  if (titleElement && song.title) {
+  // Update song title
+  if (titleElement && typeof song.title === "string") {
     titleElement.textContent = song.title;
   }
 
-  if (statusElement && song.status) {
+  // Update status when the page has a status element
+  if (statusElement && typeof song.status === "string") {
     statusElement.textContent = song.status;
   }
 
+  // Update copyright year
   if (yearElement) {
     yearElement.textContent = String(new Date().getFullYear());
   }
 
+  // Read section-based lyrics
   const sections = Array.isArray(song.sections)
     ? song.sections
     : [];
 
+  // Render notice
   function showNotice(message) {
     const notice = document.createElement("p");
+
     notice.className = "lyrics-notice";
     notice.textContent = message;
 
     lyricsContent.replaceChildren(notice);
   }
 
+  // Create one lyric section
   function createSection(section, index) {
     const wrapper = document.createElement("section");
     wrapper.className = "lyrics-part";
 
+    // Section heading
     const heading = document.createElement("div");
     heading.className = "lyrics-part-heading";
 
@@ -63,27 +74,31 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const title = document.createElement("h3");
     title.className = "lyrics-part-title";
-    title.textContent = section.title || `Part ${index + 1}`;
+    title.textContent =
+      typeof section.title === "string" && section.title.trim()
+        ? section.title
+        : `Part ${index + 1}`;
 
     heading.append(number, title);
 
-    const content = document.createElement("p");
+    // Section lyrics
+    const content = document.createElement("div");
     content.className = "lyrics-part-content";
 
     const lines = Array.isArray(section.lines)
       ? section.lines
       : [];
 
-    lines.forEach((line, lineIndex) => {
-      const span = document.createElement("span");
-      span.className = "lyrics-line";
-      span.textContent = line;
+    lines.forEach((line) => {
+      const lyricLine = document.createElement("span");
+      lyricLine.className = "lyrics-line";
 
-      content.appendChild(span);
+      lyricLine.textContent =
+        typeof line === "string"
+          ? line
+          : "";
 
-      if (lineIndex < lines.length - 1) {
-        content.appendChild(document.createElement("br"));
-      }
+      content.appendChild(lyricLine);
     });
 
     wrapper.append(heading, content);
@@ -91,6 +106,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return wrapper;
   }
 
+  // Render all lyrics sections
   function renderLyrics() {
     if (sections.length === 0) {
       showNotice("歌詞は準備中です。");
@@ -100,8 +116,17 @@ document.addEventListener("DOMContentLoaded", () => {
     const fragment = document.createDocumentFragment();
 
     sections.forEach((section, index) => {
+      if (!section || typeof section !== "object") {
+        return;
+      }
+
       fragment.appendChild(createSection(section, index));
     });
+
+    if (!fragment.childNodes.length) {
+      showNotice("歌詞は準備中です。");
+      return;
+    }
 
     lyricsContent.replaceChildren(fragment);
   }
