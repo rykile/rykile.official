@@ -228,6 +228,25 @@ document.addEventListener("DOMContentLoaded", () => {
           key: "platform-soundcloud"
         }
       ]
+    },
+
+    "bara": {
+      title: "Bara",
+      label: "ORIGINAL / RYK!LE",
+
+      ja:
+        "RYK!LEによるオリジナル作品。",
+
+      en:
+        "An original work by RYK!LE.",
+
+      platforms: [
+        {
+          name: "SoundCloud",
+          url: "https://soundcloud.com/rykile",
+          key: "platform-soundcloud"
+        }
+      ]
     }
 
   };
