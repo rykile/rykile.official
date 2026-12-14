@@ -629,35 +629,35 @@ document.addEventListener("DOMContentLoaded", () => {
   /* =======================================
      09. CLOSE TRACK DETAIL
   ======================================= */
+   
+   
+   function closeTrackDetail(options = {}) {
+      const { restoreFocus = false } = options;
+      const previousTrackId = activeTrackId;
+      
+      if (trackDetail) {
+         trackDetail.hidden = true;
+      }
+      
+      activeTrackId = null;
+      workCards.forEach((card) => {
+         card.classList.remove("is-active");
+         
+         card.setAttribute(
+            "aria-expanded",
+            "false"
+         );
+      });
 
-  function closeTrackDetail(options = {}) {
-    const { restoreFocus = false } = options;
+  if (restoreFocus && previousTrackId) {
+    const previousCard = document.querySelector(
+      `.work-card[data-track="${CSS.escape(previousTrackId)}"]`
+    );
 
-    if (trackDetail) {
-      trackDetail.hidden = true;
-    }
-
-    activeTrackId = null;
-
-    workCards.forEach((card) => {
-      card.classList.remove("is-active");
-
-      card.setAttribute(
-        "aria-expanded",
-        "false"
-      );
-    });
-
-    if (restoreFocus) {
-      const activeCard = document.querySelector(
-        `.work-card[data-track="${CSS.escape(
-          activeTrackId ?? ""
-        )}"]`
-      );
-
-      activeCard?.focus();
-    }
+    previousCard?.focus();
   }
+}
+
 
 
   /* =======================================
