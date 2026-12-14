@@ -9,25 +9,36 @@
   <meta property="og:title" content="CH!LD — RYK!LE">
   <meta property="og:description" content="「子ども＝未熟」という固定観念に問いを投げかけ、自分らしく生きる強さを描いた楽曲。">
   <title>CH!LD — RYK!LE</title>
+
   <link rel="stylesheet" href="../css/song-detail.css">
 </head>
+
 <body>
   <header class="song-header">
-    <a class="wordmark" href="../artist.html" aria-label="RYK!LE Artist">RYK<span>!</span>LE</a>
-    <a class="back-link" href="../artist.html#works">← Selected Works</a>
+    <a class="wordmark" href="../artist.html" aria-label="RYK!LE Artist">
+      RYK<span>!</span>LE
+    </a>
+    <a class="back-link" href="../artist.html#works">
+      ← Selected Works
+    </a>
   </header>
 
   <main class="song-page">
     <section class="song-hero" aria-labelledby="song-title">
       <div class="song-artwork">
-        <img src="../../../assets/artwork/child.jpg" alt="CH!LD artwork" fetchpriority="high">
+        <img
+          src="../../../assets/artwork/child.jpg"
+          alt="CH!LD artwork"
+          fetchpriority="high"
+        >
       </div>
 
       <div class="song-intro">
         <p class="eyebrow">ORIGINAL / RYK!LE</p>
         <h1 id="song-title">CH!LD</h1>
+
         <p class="song-description">
-          子ども＝未熟」という固定観念に問いを投げかけ、自分らしく生きる強さを描いた楽曲。
+          「子ども＝未熟」という固定観念に問いを投げかけ、自分らしく生きる強さを描いた楽曲。
           <br>
           周囲からの偏見や心ない言葉への葛藤を、等身大の視点からストレートに表現。
           <br>
@@ -35,20 +46,22 @@
           <br>
           今の自分を肯定しながら前へ進む意志を響かせている。
         </p>
-        <a class="button button-dark"
-          href="https://soundcloud.com/rykile/ch-ld?in=rykile/sets/
-          ryk-le&si=6f71536add004971b4eb6942719d95ab&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing"
+
+        <a
+          class="button button-dark"
+          href="https://soundcloud.com/rykile/ch-ld?in=rykile/sets/ryk-le&si=6f71536add004971b4eb6942719d95ab&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing"
           target="_blank"
-          rel="noopener
-          noreferrer">
+          rel="noopener noreferrer"
+        >
           Listen to the track ↗
         </a>
       </div>
     </section>
 
-    <section class="song-section lyrics-section"
-      aria-labelledby="lyrics-heading">
-      
+    <section
+      class="song-section lyrics-section"
+      aria-labelledby="lyrics-heading"
+    >
       <div class="section-heading">
         <p class="section-index">01 / LYRICS</p>
         <h2 id="lyrics-heading">Lyrics</h2>
@@ -56,7 +69,39 @@
           Words, rhythm and expression.
         </p>
       </div>
-      <div id="lyrics-content" class="lyrics-content">
+
+      <div class="lyrics-view-controls" aria-label="Lyrics display mode">
+        <button
+          type="button"
+          class="view-btn"
+          id="part-mode"
+          data-view="part"
+          aria-pressed="true"
+        >
+          Part
+        </button>
+
+        <button
+          type="button"
+          class="view-btn"
+          id="full-mode"
+          data-view="full"
+          aria-pressed="false"
+        >
+          Full Lyrics
+        </button>
+      </div>
+
+      <div class="lyrics-settings">
+        <label for="part-select">Section</label>
+        <select id="part-select"></select>
+      </div>
+
+      <div
+        id="lyrics-content"
+        class="lyrics-content"
+        aria-live="polite"
+      >
         <p class="lyrics-notice">歌詞を読み込んでいます。</p>
       </div>
 
@@ -64,36 +109,53 @@
         <span id="lyrics-progress"></span>
       </div>
 
-      <div id="lyrics-content" class="lyrics-content" aria-live="polite">
-        <p>歌詞は準備中です。</p>
-      </div>
-
       <div class="lyrics-navigation" id="lyrics-navigation">
-        <button type="button" id="prev-lines" disabled>← Previous</button>
-        <span id="line-count-label">0 / 0</span>
-        <button type="button" id="next-lines" disabled>Next →</button>
-      </div>
+        <button type="button" id="prev-part" disabled>
+          ← Previous
+        </button>
 
-      <button type="button" class="view-btn" data-view="full" aria-pressed="false">View full lyrics</button>
+        <span id="part-count-label">1 / 10</span>
+
+        <button type="button" id="next-part">
+          Next →
+        </button>
+      </div>
     </section>
 
-    <section class="song-section track-info" aria-labelledby="info-heading">
+    <section
+      class="song-section track-info"
+      aria-labelledby="info-heading"
+    >
       <div class="section-heading">
         <p class="section-index">02 / INFORMATION</p>
         <h2 id="info-heading">Track Information</h2>
       </div>
 
       <dl>
-        <div><dt>Artist</dt><dd>RYK!LE</dd></div>
-        <div><dt>Title</dt><dd>CH!LD</dd></div>
-        <div><dt>Type</dt><dd>Original</dd></div>
-        <div><dt>Credits</dt><dd>Written, composed and produced by RYK!LE</dd></div>
+        <div>
+          <dt>Artist</dt>
+          <dd>RYK!LE</dd>
+        </div>
+        <div>
+          <dt>Title</dt>
+          <dd>CH!LD</dd>
+        </div>
+        <div>
+          <dt>Type</dt>
+          <dd>Original</dd>
+        </div>
+        <div>
+          <dt>Credits</dt>
+          <dd>Written, composed and produced by RYK!LE</dd>
+        </div>
       </dl>
     </section>
   </main>
 
   <footer class="song-footer">
-    <a href="../artist.html#works">← Back to Selected Works</a>
+    <a href="../artist.html#works">
+      ← Back to Selected Works
+    </a>
     <p>© <span id="current-year">2026</span> RYK!LE</p>
   </footer>
 
@@ -102,9 +164,179 @@
       id: "child",
       title: "CH!LD",
       status: "Original",
-      lyrics: ["(RYK!LE)","","ただのガキ","まぁ小さい","日本語中級でも大丈夫じゃない Ay","僕は何 現在17歳","もうちょいしたらついに成人式じゃん","","今から大人になるとこ","頭はまだまだ未熟よ","天然とかな僕やけど","クソみたいなテンションでGO","","disってる 裏でdisってる","大丈夫 狂いが平常運転です","誰かさんが裏手だ なんやって","せやな まだまだ精神年齢8歳やねん","","ほら怒ってる あれ怒ってる","またまだまだそんなに目付けちゃって","血が上ってる 血が騒いでる Ay ay","あっそっか 愚痴愚痴うるせえよ No way","Shut the f**k up","","未成年 未成年","単純やな クソも何もないです","未成年にはFakeなしで正直に","ってか舐めてるくらいなら土俵以下じゃない","","未成年がなに","ガキが何","図星なやつには関係ない","勢い余りに言いまくり","ボロクソ言うだけ結果論外","","Shut the f**k up","like fake that's like shit","After your school","Hey what are u doing","Maybe U should be quiet","Shut the f**k up","like fake that's like shit","After your school","Hey what are u doing","Maybe U should be quiet","","Say CHILD","CHILD","CHILD","CHILD","Ay ay","","ただ幼少期","ボロクソ言われた","何か失いそうだった","君は何 曲と歌詞","失せるか残るか","過去に起こした","黒歴史","","引きずり 繰り返し","まだまだ先 希望アリかナシ","だが古文で言う世の中いとをかし Yah yah","クソみたいに一人置き去り","","まだ詰みじゃない","disられまくりhate有り","心配無用 もうちょい頑張ろ","ファイト ファイト","まだまだっぽいわ","雑魚や雑魚が","","なんか切れてる あれキレ気味です","またまたそんなにガンつけちゃって","苛立ってる 目ん玉出そう","知らんわそんなの","とりま Take it easy","","精神年齢 低学年少年","低脳ってか 否も大抵要らないて","少年相手NoFake正当やで","ってか騙してるだけ中途半端じゃない","","未成年がなに","ガキが何","図星なやつには関係ない","勢い余りに言いまくり","ボロクソ言うだけ結果論外","","Shut the f**k up","like fake that's like shit","After your school","Hey what are u doing","Maybe U should be quiet","Shut the f**k up","like fake that's like shit","After your school","Hey what are u doing","Maybe U should be quiet","","Say CHILD","CHILD","CHILD","CHILD","","Say CHILD","CHILD","CHILD","CHILD","","Ay","CHILD","CHILD","CHILD","CHILD","","Ay yeh"]
+
+      sections: [
+        {
+          title: "Intro",
+          lines: [
+            "(RYK!LE)"
+          ]
+        },
+
+        {
+          title: "Verse 1",
+          lines: [
+            "ただのガキ",
+            "まぁ小さい",
+            "日本語中級でも大丈夫じゃない Ay",
+            "僕は何 現在17歳",
+            "もうちょいしたらついに成人式じゃん",
+            "",
+            "今から大人になるとこ",
+            "頭はまだまだ未熟よ",
+            "天然とかな僕やけど",
+            "クソみたいなテンションでGO"
+          ]
+        },
+
+        {
+          title: "Pre-Chorus",
+          lines: [
+            "disってる 裏でdisってる",
+            "大丈夫 狂いが平常運転です",
+            "誰かさんが裏手だ なんやって",
+            "せやな まだまだ精神年齢8歳やねん",
+            "",
+            "ほら怒ってる あれ怒ってる",
+            "またまだまだそんなに目付けちゃって",
+            "血が上ってる 血が騒いでる Ay ay",
+            "あっそっか 愚痴愚痴うるせえよ No way",
+            "Shut the f**k up"
+          ]
+        },
+
+        {
+          title: "Chorus",
+          lines: [
+            "未成年 未成年",
+            "単純やな クソも何もないです",
+            "未成年にはFakeなしで正直に",
+            "ってか舐めてるくらいなら土俵以下じゃない",
+            "",
+            "未成年がなに",
+            "ガキが何",
+            "図星なやつには関係ない",
+            "勢い余りに言いまくり",
+            "ボロクソ言うだけ結果論外"
+          ]
+        },
+
+        {
+          title: "Hook",
+          lines: [
+            "Shut the f**k up",
+            "like fake that's like shit",
+            "After your school",
+            "Hey what are u doing",
+            "Maybe U should be quiet",
+            "Shut the f**k up",
+            "like fake that's like shit",
+            "After your school",
+            "Hey what are u doing",
+            "Maybe U should be quiet",
+            "",
+            "Say CHILD",
+            "CHILD",
+            "CHILD",
+            "CHILD",
+            "Ay ay"
+          ]
+        },
+
+        {
+          title: "Verse 2",
+          lines: [
+            "ただ幼少期",
+            "ボロクソ言われた",
+            "何か失いそうだった",
+            "君は何 曲と歌詞",
+            "失せるか残るか",
+            "過去に起こした",
+            "黒歴史",
+            "",
+            "引きずり 繰り返し",
+            "まだまだ先 希望アリかナシ",
+            "だが古文で言う世の中いとをかし Yah yah",
+            "クソみたいに一人置き去り",
+            "",
+            "まだ詰みじゃない",
+            "disられまくりhate有り",
+            "心配無用 もうちょい頑張ろ",
+            "ファイト ファイト",
+            "まだまだっぽいわ",
+            "雑魚や雑魚が"
+          ]
+        },
+
+        {
+          title: "Pre-Chorus 2",
+          lines: [
+            "なんか切れてる あれキレ気味です",
+            "またまたそんなにガンつけちゃって",
+            "苛立ってる 目ん玉出そう",
+            "知らんわそんなの",
+            "とりま Take it easy",
+            "",
+            "精神年齢 低学年少年",
+            "低脳ってか 否も大抵要らないて",
+            "少年相手NoFake正当やで",
+            "ってか騙してるだけ中途半端じゃない"
+          ]
+        },
+
+        {
+          title: "Chorus 2",
+          lines: [
+            "未成年がなに",
+            "ガキが何",
+            "図星なやつには関係ない",
+            "勢い余りに言いまくり",
+            "ボロクソ言うだけ結果論外"
+          ]
+        },
+
+        {
+          title: "Hook 2",
+          lines: [
+            "Shut the f**k up",
+            "like fake that's like shit",
+            "After your school",
+            "Hey what are u doing",
+            "Maybe U should be quiet",
+            "Shut the f**k up",
+            "like fake that's like shit",
+            "After your school",
+            "Hey what are u doing",
+            "Maybe U should be quiet",
+            "",
+            "Say CHILD",
+            "CHILD",
+            "CHILD",
+            "CHILD",
+            "",
+            "Say CHILD",
+            "CHILD",
+            "CHILD",
+            "CHILD",
+            "",
+            "Ay",
+            "CHILD",
+            "CHILD",
+            "CHILD",
+            "CHILD"
+          ]
+        },
+
+        {
+          title: "Outro",
+          lines: [
+            "Ay yeh"
+          ]
+        }
+      ]
     };
   </script>
+
   <script src="../js/lyrics-view.js" defer></script>
 </body>
 </html>
