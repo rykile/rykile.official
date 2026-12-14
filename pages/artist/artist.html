@@ -1,55 +1,73 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
 
-  <meta name="theme-color" content="#f5f3ef">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="theme-color"
+    content="#f5f3ef"
+  >
+
   <meta
     name="description"
-    content="RYK!LE Artist — Music, releases, works and creative process."
+    content="RYK!LE — Independent Artist. Feelings into sound. Thoughts into expression."
   >
-
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="RYK!LE — Artist">
-  <meta
-    property="og:description"
-    content="Feelings into sound. Thoughts into expression."
-  >
-  <meta property="og:image" content="../../assets/images/artist-icon.jpg">
 
   <title>RYK!LE — Artist</title>
 
+  <!-- Styles -->
   <link rel="stylesheet" href="css/artist.css">
+
+  <!-- Scripts -->
+  <script src="js/artist.js" defer></script>
 </head>
 
 <body id="top">
 
-  <!-- ================================
+  <!-- ==============================
        HEADER
-  ================================= -->
+  =============================== -->
 
   <header class="site-header">
 
     <a
       class="wordmark"
-      href="#top"
-      aria-label="RYK!LE Artist Home"
+      href="../../index.html"
+      aria-label="RYK!LE Official Hub"
     >
       RYK<span>!</span>LE
     </a>
 
     <div class="header-right">
 
-      <nav class="main-nav" aria-label="Main navigation">
-        <a href="#about" data-i18n="nav-about">ABOUT</a>
-        <a href="#music" data-i18n="nav-music">MUSIC</a>
-        <a href="#works" data-i18n="nav-works">WORKS</a>
-        <a href="#connect" data-i18n="nav-connect">CONNECT</a>
+      <!-- Main Navigation -->
+      <nav
+        class="main-nav"
+        aria-label="Main navigation"
+      >
+        <a href="#about" data-i18n="nav-about">
+          ABOUT
+        </a>
+
+        <a href="#music" data-i18n="nav-music">
+          MUSIC
+        </a>
+
+        <a href="#works" data-i18n="nav-works">
+          WORKS
+        </a>
+
+        <a href="#connect" data-i18n="nav-connect">
+          CONNECT
+        </a>
       </nav>
 
       <!-- Language Switcher -->
-
       <div
         class="language-switcher"
         id="language-switcher"
@@ -59,27 +77,26 @@
           class="language-trigger"
           id="language-trigger"
           type="button"
-          aria-label="Language settings"
+          aria-label="Change language"
           aria-expanded="false"
           aria-controls="language-options"
         >
-          <span
-            class="language-trigger-icon"
-            aria-hidden="true"
-          >文</span>
+          <span class="language-trigger-icon">
+            A
+          </span>
 
           <span
             class="language-trigger-dots"
             aria-hidden="true"
-          >•••</span>
+          >
+            ···
+          </span>
         </button>
 
         <div
           class="language-options"
           id="language-options"
-          aria-label="Choose language"
         >
-
           <button
             class="language-option is-active"
             type="button"
@@ -95,12 +112,13 @@
             data-language="en"
             aria-pressed="false"
           >
-            English
+            EN
           </button>
-
         </div>
+
       </div>
 
+      <!-- Official Hub -->
       <a
         class="hub-link"
         href="../../index.html"
@@ -114,13 +132,15 @@
   </header>
 
 
-  <!-- ================================
-       MAIN CONTENT
-  ================================= -->
+  <!-- ==============================
+       MAIN
+  =============================== -->
 
   <main>
 
-    <!-- HERO -->
+    <!-- ==========================
+         HERO
+    =========================== -->
 
     <section
       class="hero section"
@@ -133,24 +153,26 @@
           class="eyebrow"
           data-i18n="hero-eyebrow"
         >
-          INDEPENDENT ARTIST / PRODUCER
+          インディペンデントアーティスト / プロデューサー
         </p>
 
-        <h1 id="hero-title">RYK!LE</h1>
+        <h1 id="hero-title">
+          RYK!LE
+        </h1>
 
         <p
           class="hero-copy"
           data-i18n="hero-copy"
         >
-          Feelings into sound.<br>
-          Thoughts into expression.
+          感情を音に。<br>
+          思考を表現に。
         </p>
 
         <p
           class="hero-note"
           data-i18n="hero-note"
         >
-          感情を音に。思考を表現に。
+          Feelings into sound. Thoughts into expression.
         </p>
 
         <div class="hero-actions">
@@ -160,7 +182,7 @@
             href="#works"
             data-i18n="hero-button-works"
           >
-            Explore Music
+            作品を見る
           </a>
 
           <a
@@ -168,97 +190,120 @@
             href="#about"
             data-i18n="hero-button-about"
           >
-            About the Artist
+            アーティストについて
           </a>
 
         </div>
 
       </div>
 
+
+      <!-- Artist Visual -->
       <div
         class="hero-art"
-        aria-label="RYK!LE artist visual"
+        aria-label="RYK!LE Artist Visual"
       >
 
-        <div class="orbit orbit-one" aria-hidden="true"></div>
-        <div class="orbit orbit-two" aria-hidden="true"></div>
+        <div
+          class="orbit orbit-one"
+          aria-hidden="true"
+        ></div>
+
+        <div
+          class="orbit orbit-two"
+          aria-hidden="true"
+        ></div>
 
         <div class="art-frame">
 
           <img
-            src="../../assets/images/artist-icon.jpg"
-            alt="RYK!LE artist visual"
             class="photo"
-            fetchpriority="high"
+            src="../../assets/images/artist-icon.jpg"
+            alt="RYK!LE Artist Visual"
+            loading="eager"
           >
 
-          <p class="art-caption">
-            RYK!LE — ARTIST
-          </p>
-
         </div>
+
+        <p
+          class="art-caption"
+          aria-hidden="true"
+        >
+          ARTIST / PRODUCER
+        </p>
 
       </div>
 
     </section>
 
 
-    <!-- ABOUT -->
+    <!-- ==========================
+         ABOUT
+    =========================== -->
 
     <section
-      class="section about-section"
+      class="about-section"
       id="about"
-      aria-labelledby="about-heading"
+      aria-labelledby="about-title"
     >
 
-      <div class="section-heading">
+      <div class="section">
 
-        <p class="section-index">01 / ABOUT</p>
+        <div class="section-heading">
 
-        <h2
-          id="about-heading"
-          data-i18n="about-title"
-        >
-          About the Artist
-        </h2>
+          <p class="section-index">
+            01 / ABOUT
+          </p>
 
-        <p
-          class="section-aside"
-          data-i18n="about-aside"
-        >
-          A little about who I am.
-        </p>
+          <h2
+            id="about-title"
+            data-i18n="about-title"
+          >
+            アーティストについて
+          </h2>
 
-      </div>
-
-      <div class="about-content">
-
-        <div class="about-statement">
-
-          <p data-i18n="about-statement">
-            音楽を通して、<br>
-            自分の内面や感情を表現する。
+          <p
+            class="section-aside"
+            data-i18n="about-aside"
+          >
+            RYK!LEという表現者について。
           </p>
 
         </div>
 
-        <div class="about-description">
 
-          <p data-i18n="about-description">
-            RYK!LEは、音楽を中心に表現活動を行う
-            インディペンデントアーティスト。
-            感情や思考、日々の経験を音に落とし込みながら、
-            自分らしい表現を探求している。
-          </p>
+        <div class="about-content">
 
-          <div
-            class="skill-list"
-            aria-label="Creative skills"
-          >
-            <span>ARTIST</span>
-            <span>SONGWRITING</span>
-            <span>COMPOSITION</span>
-            <span>BEATMAKING</span>
+          <div class="about-statement">
+
+            <p data-i18n="about-statement">
+              音楽を通して、<br>
+              自分の内面や感情を表現する。
+            </p>
+
+          </div>
+
+
+          <div class="about-description">
+
+            <p data-i18n="about-description">
+              RYK!LEは、音楽を中心に表現活動を行う
+              インディペンデントアーティスト。
+              感情や思考、日々の経験を音に落とし込みながら、
+              自分らしい表現を探求している。
+            </p>
+
+
+            <div
+              class="skill-list"
+              aria-label="Creative activities"
+            >
+              <span>ARTIST</span>
+              <span>SONGWRITING</span>
+              <span>COMPOSITION</span>
+              <span>BEATMAKING</span>
+            </div>
+
           </div>
 
         </div>
@@ -268,436 +313,503 @@
     </section>
 
 
-    <!-- MUSIC -->
+    <!-- ==========================
+         MUSIC
+    =========================== -->
 
     <section
-      class="section music-section"
+      class="music-section"
       id="music"
-      aria-labelledby="music-heading"
+      aria-labelledby="music-title"
     >
 
-      <div class="section-heading">
+      <div class="section">
 
-        <p class="section-index">02 / MUSIC</p>
+        <div class="section-heading">
 
-        <h2
-          id="music-heading"
-          data-i18n="music-title"
-        >
-          Music
-        </h2>
+          <p class="section-index">
+            02 / MUSIC
+          </p>
 
-        <p
-          class="section-aside"
-          data-i18n="music-aside"
-        >
-          Sound as a form of expression.
-        </p>
+          <h2
+            id="music-title"
+            data-i18n="music-title"
+          >
+            音楽
+          </h2>
 
-      </div>
-
-      <div class="music-content">
-
-        <div class="music-description">
-
-          <p data-i18n="music-description">
-            ジャンルや形式にとらわれず、
-            感情やその時々の感覚を音楽として表現。
-            作品ごとに異なる視点や空気感を大切にしている。
+          <p
+            class="section-aside"
+            data-i18n="music-aside"
+          >
+            音による表現。
           </p>
 
         </div>
 
-        <a
-          class="music-platform-link"
-          href="https://open.spotify.com/artist/3QT5Domew29dAmnyotCjl0"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span data-i18n="music-spotify">
-            Listen on Spotify
-          </span>
 
-          <span aria-hidden="true">↗</span>
-        </a>
+        <div class="music-content">
 
-      </div>
+          <div class="music-description">
 
-    </section>
+            <p data-i18n="music-description">
+              ジャンルや形式にとらわれず、
+              感情やその時々の感覚を音楽として表現。
+              作品ごとに異なる視点や空気感を大切にしている。
+            </p>
 
-
-    <!-- WORKS -->
-
-    <section
-      class="section works-section"
-      id="works"
-      aria-labelledby="works-heading"
-    >
-
-      <div class="section-heading">
-
-        <p class="section-index">03 / WORKS</p>
-
-        <h2
-          id="works-heading"
-          data-i18n="works-title"
-        >
-          Selected Works
-        </h2>
-
-        <p
-          class="section-aside"
-          data-i18n="works-aside"
-        >
-          Music, ideas and expressions.
-        </p>
-
-      </div>
-
-
-      <div class="works-grid">
-
-        <!-- No Lose -->
-
-        <button
-          class="work-card"
-          type="button"
-          data-track="no-lose"
-          aria-expanded="false"
-          aria-controls="track-detail"
-        >
-
-          <span class="work-image">
-            <img
-              src="../../assets/artwork/no-lose.jpg"
-              alt="No Lose artwork"
-              loading="lazy"
-            >
-          </span>
-
-          <span class="work-meta">
-            SINGLE / RYK!LE
-          </span>
-
-          <span class="work-title">
-            No Lose
-          </span>
-
-          <span
-            class="work-action"
-            data-i18n="work-view-details"
-          >
-            View details ↗
-          </span>
-
-        </button>
-
-
-        <!-- Jung Myself -->
-
-        <button
-          class="work-card"
-          type="button"
-          data-track="jung-myself"
-          aria-expanded="false"
-          aria-controls="track-detail"
-        >
-
-          <span class="work-image">
-            <img
-              src="../../assets/artwork/jung-myself.jpg"
-              alt="Jung Myself artwork"
-              loading="lazy"
-            >
-          </span>
-
-          <span class="work-meta">
-            RELEASE / RYK!LE
-          </span>
-
-          <span class="work-title">
-            Jung Myself
-          </span>
-
-          <span
-            class="work-action"
-            data-i18n="work-view-details"
-          >
-            View details ↗
-          </span>
-
-        </button>
-
-
-        <!-- なんとでも -->
-
-        <button
-          class="work-card"
-          type="button"
-          data-track="nandemo"
-          aria-expanded="false"
-          aria-controls="track-detail"
-        >
-
-          <span class="work-image">
-            <img
-              src="../../assets/artwork/nantodemo.jpg"
-              alt="なんとでも artwork"
-              loading="lazy"
-            >
-          </span>
-
-          <span
-            class="work-meta"
-            data-i18n="work-original"
-          >
-            ORIGINAL / RYK!LE
-          </span>
-
-          <span class="work-title">
-            なんとでも
-          </span>
-
-          <span
-            class="work-action"
-            data-i18n="work-view-details"
-          >
-            View details ↗
-          </span>
-
-        </button>
-
-
-        <!-- 後遺症？ -->
-
-        <button
-          class="work-card"
-          type="button"
-          data-track="kouishou"
-          aria-expanded="false"
-          aria-controls="track-detail"
-        >
-
-          <span class="work-image">
-            <img
-              src="../../assets/artwork/kouishou.jpg"
-              alt="後遺症？ artwork"
-              loading="lazy"
-            >
-          </span>
-
-          <span
-            class="work-meta"
-            data-i18n="work-original"
-          >
-            ORIGINAL / RYK!LE
-          </span>
-
-          <span class="work-title">
-            後遺症？
-          </span>
-
-          <span
-            class="work-action"
-            data-i18n="work-view-details"
-          >
-            View details ↗
-          </span>
-
-        </button>
-
-
-        <!-- CH!LD -->
-
-        <button
-          class="work-card"
-          type="button"
-          data-track="child"
-          aria-expanded="false"
-          aria-controls="track-detail"
-        >
-
-          <span class="work-image">
-            <img
-              src="../../assets/artwork/child.jpg"
-              alt="CH!LD artwork"
-              loading="lazy"
-            >
-          </span>
-
-          <span
-            class="work-meta"
-            data-i18n="work-original"
-          >
-            ORIGINAL / RYK!LE
-          </span>
-
-          <span class="work-title">
-            CH!LD
-          </span>
-
-          <span
-            class="work-action"
-            data-i18n="work-view-details"
-          >
-            View details ↗
-          </span>
-
-        </button>
-        
-        <!-- Bara -->
-
-        <button
-          class="work-card"
-          type="button"
-          data-track="bara"
-          aria-expanded="false"
-          aria-controls="track-detail"
-        >
-
-          <span class="work-image">
-            <img
-              src="../../assets/artwork/bara.jpg"
-              alt="Bara artwork"
-              loading="lazy"
-            >
-          </span>
-
-          <span
-            class="work-meta"
-            data-i18n="work-original"
-          >
-            ORIGINAL / RYK!LE
-          </span>
-
-          <span class="work-title">
-            Bara
-          </span>
-
-          <span
-            class="work-action"
-            data-i18n="work-view-details"
-          >
-            View details ↗
-          </span>
-
-        </button>
-
-      </div>
-
-
-      <!-- TRACK DETAIL -->
-
-      <div
-        class="track-detail"
-        id="track-detail"
-        hidden
-        aria-live="polite"
-      >
-
-        <div class="track-detail-header">
-
-          <div>
-            <p
-              class="track-label"
-              id="track-label"
-            ></p>
-
-            <h3
-              class="track-title"
-              id="track-title"
-            ></h3>
           </div>
 
-          <button
-            class="track-close"
-            id="track-close"
-            type="button"
-            aria-label="Close track details"
-            data-i18n-aria-label="track-close-label"
-          >
-            ×
-          </button>
-
-        </div>
-
-        <p
-          class="track-description"
-          id="track-description"
-        ></p>
-
-        <div
-          class="track-platforms"
-          id="track-platforms"
-        ></div>
-
-      </div>
-
-    </section>
-
-
-    <!-- CONNECT -->
-
-    <section
-      class="section connect-section"
-      id="connect"
-      aria-labelledby="connect-heading"
-    >
-
-      <div class="section-heading">
-
-        <p class="section-index">04 / CONNECT</p>
-
-        <h2
-          id="connect-heading"
-          data-i18n="connect-title"
-        >
-          Connect
-        </h2>
-
-        <p
-          class="section-aside"
-          data-i18n="connect-aside"
-        >
-          Find RYK!LE across platforms.
-        </p>
-
-      </div>
-
-      <div class="connect-content">
-
-        <p data-i18n="connect-description">
-          音楽や活動の最新情報は各プラットフォームから。
-        </p>
-
-        <div class="connect-links">
 
           <a
+            class="music-platform-link"
             href="https://open.spotify.com/artist/3QT5Domew29dAmnyotCjl0"
             target="_blank"
             rel="noopener noreferrer"
           >
-            Spotify
-            <span aria-hidden="true">↗</span>
+            <span data-i18n="music-spotify">
+              Spotifyで聴く
+            </span>
+
+            <span aria-hidden="true">
+              ↗
+            </span>
           </a>
 
-          <a
-            href="https://youtube.com/@rykile_music"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            YouTube
-            <span aria-hidden="true">↗</span>
-          </a>
+        </div>
 
-          <a
-            href="https://soundcloud.com/rykile"
-            target="_blank"
-            rel="noopener noreferrer"
+      </div>
+
+    </section>
+
+
+    <!-- ==========================
+         WORKS
+    =========================== -->
+
+    <section
+      class="works-section"
+      id="works"
+      aria-labelledby="works-title"
+    >
+
+      <div class="section">
+
+        <div class="section-heading">
+
+          <p class="section-index">
+            03 / WORKS
+          </p>
+
+          <h2
+            id="works-title"
+            data-i18n="works-title"
           >
-            SoundCloud
-            <span aria-hidden="true">↗</span>
-          </a>
+            作品
+          </h2>
+
+          <p
+            class="section-aside"
+            data-i18n="works-aside"
+          >
+            音楽、アイデア、表現。
+          </p>
+
+        </div>
+
+
+        <!-- Works Grid -->
+        <div
+          class="works-grid"
+          id="works-grid"
+          tabindex="0"
+          aria-label="RYK!LE Works"
+        >
+
+          <!-- No Lose -->
+          <button
+            class="work-card"
+            type="button"
+            data-track="no-lose"
+            aria-controls="track-detail"
+            aria-expanded="false"
+          >
+
+            <span class="work-image">
+              <img
+                src="../../assets/artwork/no-lose.jpg"
+                alt="No Lose cover artwork"
+                loading="lazy"
+              >
+            </span>
+
+            <span class="work-meta">
+              SINGLE / RYK!LE
+            </span>
+
+            <span class="work-title">
+              No Lose
+            </span>
+
+            <span
+              class="work-action"
+              data-i18n="work-view-details"
+            >
+              詳細を見る ↗
+            </span>
+
+          </button>
+
+
+          <!-- Jung Myself -->
+          <button
+            class="work-card"
+            type="button"
+            data-track="jung-myself"
+            aria-controls="track-detail"
+            aria-expanded="false"
+          >
+
+            <span class="work-image">
+              <img
+                src="../../assets/artwork/jung-myself.jpg"
+                alt="Jung Myself cover artwork"
+                loading="lazy"
+              >
+            </span>
+
+            <span class="work-meta">
+              RELEASE / RYK!LE
+            </span>
+
+            <span class="work-title">
+              Jung Myself
+            </span>
+
+            <span
+              class="work-action"
+              data-i18n="work-view-details"
+            >
+              詳細を見る ↗
+            </span>
+
+          </button>
+
+
+          <!-- なんとでも -->
+          <button
+            class="work-card"
+            type="button"
+            data-track="nandemo"
+            aria-controls="track-detail"
+            aria-expanded="false"
+          >
+
+            <span class="work-image">
+              <img
+                src="../../assets/artwork/nantodemo.jpg"
+                alt="なんとでも cover artwork"
+                loading="lazy"
+              >
+            </span>
+
+            <span class="work-meta">
+              ORIGINAL / RYK!LE
+            </span>
+
+            <span class="work-title">
+              なんとでも
+            </span>
+
+            <span
+              class="work-action"
+              data-i18n="work-view-details"
+            >
+              詳細を見る ↗
+            </span>
+
+          </button>
+
+
+          <!-- 後遺症？ -->
+          <button
+            class="work-card"
+            type="button"
+            data-track="kouishou"
+            aria-controls="track-detail"
+            aria-expanded="false"
+          >
+
+            <span class="work-image">
+              <img
+                src="../../assets/artwork/kouishou.jpg"
+                alt="後遺症？ cover artwork"
+                loading="lazy"
+              >
+            </span>
+
+            <span class="work-meta">
+              ORIGINAL / RYK!LE
+            </span>
+
+            <span class="work-title">
+              後遺症？
+            </span>
+
+            <span
+              class="work-action"
+              data-i18n="work-view-details"
+            >
+              詳細を見る ↗
+            </span>
+
+          </button>
+
+
+          <!-- CH!LD -->
+          <button
+            class="work-card"
+            type="button"
+            data-track="child"
+            aria-controls="track-detail"
+            aria-expanded="false"
+          >
+
+            <span class="work-image">
+              <img
+                src="../../assets/artwork/child.jpg"
+                alt="CH!LD cover artwork"
+                loading="lazy"
+              >
+            </span>
+
+            <span class="work-meta">
+              ORIGINAL / RYK!LE
+            </span>
+
+            <span class="work-title">
+              CH!LD
+            </span>
+
+            <span
+              class="work-action"
+              data-i18n="work-view-details"
+            >
+              詳細を見る ↗
+            </span>
+
+          </button>
+
+
+          <!-- Bara -->
+          <button
+            class="work-card"
+            type="button"
+            data-track="bara"
+            aria-controls="track-detail"
+            aria-expanded="false"
+          >
+
+            <span class="work-image">
+              <img
+                src="../../assets/artwork/bara.jpg"
+                alt="Bara cover artwork"
+                loading="lazy"
+              >
+            </span>
+
+            <span class="work-meta">
+              ORIGINAL / RYK!LE
+            </span>
+
+            <span class="work-title">
+              Bara
+            </span>
+
+            <span
+              class="work-action"
+              data-i18n="work-view-details"
+            >
+              詳細を見る ↗
+            </span>
+
+          </button>
+
+
+          <!-- BokuNo_Controller -->
+          <button
+            class="work-card"
+            type="button"
+            data-track="boku-no-controller"
+            aria-controls="track-detail"
+            aria-expanded="false"
+          >
+
+            <span class="work-image">
+              <img
+                src="../../assets/artwork/bokuno-controller.jpg"
+                alt="BokuNo_Controller cover artwork"
+                loading="lazy"
+              >
+            </span>
+
+            <span class="work-meta">
+              ORIGINAL / RYK!LE
+            </span>
+
+            <span class="work-title">
+              BokuNo_Controller
+            </span>
+
+            <span
+              class="work-action"
+              data-i18n="work-view-details"
+            >
+              詳細を見る ↗
+            </span>
+
+          </button>
+
+        </div>
+
+
+        <!-- Track Detail Panel -->
+        <section
+          class="track-detail"
+          id="track-detail"
+          aria-labelledby="track-title"
+          aria-live="polite"
+          hidden
+        >
+
+          <div class="track-detail-header">
+
+            <div>
+
+              <p
+                class="track-label"
+                id="track-label"
+              >
+                ORIGINAL / RYK!LE
+              </p>
+
+              <h3
+                class="track-title"
+                id="track-title"
+              >
+                Track Title
+              </h3>
+
+            </div>
+
+
+            <button
+              class="track-close"
+              id="track-close"
+              type="button"
+              data-i18n-aria-label="track-close-label"
+              aria-label="作品詳細を閉じる"
+            >
+              <span aria-hidden="true">
+                ×
+              </span>
+            </button>
+
+          </div>
+
+
+          <p
+            class="track-description"
+            id="track-description"
+          ></p>
+
+
+          <div
+            class="track-platforms"
+            id="track-platforms"
+          ></div>
+
+        </section>
+
+      </div>
+
+    </section>
+
+
+    <!-- ==========================
+         CONNECT
+    =========================== -->
+
+    <section
+      class="connect-section"
+      id="connect"
+      aria-labelledby="connect-title"
+    >
+
+      <div class="section">
+
+        <div class="section-heading">
+
+          <p class="section-index">
+            04 / CONNECT
+          </p>
+
+          <h2
+            id="connect-title"
+            data-i18n="connect-title"
+          >
+            リンク
+          </h2>
+
+          <p
+            class="section-aside"
+            data-i18n="connect-aside"
+          >
+            各プラットフォームでRYK!LEを見つける。
+          </p>
+
+        </div>
+
+
+        <div class="connect-content">
+
+          <p data-i18n="connect-description">
+            音楽や活動の最新情報は各プラットフォームから。
+          </p>
+
+
+          <div class="connect-links">
+
+            <a
+              href="https://open.spotify.com/artist/3QT5Domew29dAmnyotCjl0"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Spotify
+              <span aria-hidden="true">↗</span>
+            </a>
+
+
+            <a
+              href="https://youtube.com/@rykile_music"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              YouTube
+              <span aria-hidden="true">↗</span>
+            </a>
+
+
+            <a
+              href="https://soundcloud.com/rykile"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              SoundCloud
+              <span aria-hidden="true">↗</span>
+            </a>
+
+          </div>
 
         </div>
 
@@ -708,40 +820,35 @@
   </main>
 
 
-  <!-- ================================
+  <!-- ==============================
        FOOTER
-  ================================= -->
+  =============================== -->
 
   <footer class="site-footer">
 
     <a
       class="footer-wordmark"
       href="#top"
-      aria-label="Back to RYK!LE Artist top"
+      aria-label="RYK!LE Back to Top"
     >
       RYK<span>!</span>LE
     </a>
 
+
     <p class="footer-copy">
       © <span id="current-year">2026</span> RYK!LE
     </p>
+
 
     <a
       class="back-to-top"
       href="#top"
       data-i18n="back-to-top"
     >
-      BACK TO TOP ↑
+      ページトップへ ↑
     </a>
 
   </footer>
-
-
-  <!-- ================================
-       SCRIPTS
-  ================================= -->
-
-  <script src="js/artist.js" defer></script>
 
 </body>
 </html>
