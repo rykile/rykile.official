@@ -1,22 +1,54 @@
-"use strict";
-
-/* ========================================
-   RYK!LE ARTIST
-   Language / Track Details / UI
-======================================== */
+/* =========================================
+   RYK!LE — ARTIST PAGE
+   artist.js
+========================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
+  "use strict";
 
-  /* ========================================
-     LANGUAGE SYSTEM
-  ======================================== */
+
+  /* =======================================
+     01. ELEMENTS
+  ======================================= */
 
   const languageSwitcher = document.getElementById("language-switcher");
   const languageTrigger = document.getElementById("language-trigger");
   const languageOptions = document.getElementById("language-options");
   const languageButtons = document.querySelectorAll("[data-language]");
 
-  const STORAGE_KEY = "rykile-artist-language";
+  const workCards = document.querySelectorAll(".work-card");
+
+  const trackDetail = document.getElementById("track-detail");
+  const trackLabel = document.getElementById("track-label");
+  const trackTitle = document.getElementById("track-title");
+  const trackDescription = document.getElementById("track-description");
+  const trackPlatforms = document.getElementById("track-platforms");
+  const trackClose = document.getElementById("track-close");
+
+  const currentYear = document.getElementById("current-year");
+
+
+  /* =======================================
+     02. CONSTANTS
+  ======================================= */
+
+  const LANGUAGE_STORAGE_KEY = "rykile-artist-language";
+
+  const SUPPORTED_LANGUAGES = ["ja", "en"];
+
+  const SPOTIFY_ARTIST_URL =
+    "https://open.spotify.com/artist/3QT5Domew29dAmnyotCjl0";
+
+  const SOUNDCLOUD_PROFILE_URL =
+    "https://soundcloud.com/rykile";
+
+  const YOUTUBE_URL =
+    "https://youtube.com/@rykile_music";
+
+
+  /* =======================================
+     03. TRANSLATIONS
+  ======================================= */
 
   const translations = {
     ja: {
@@ -42,12 +74,12 @@ document.addEventListener("DOMContentLoaded", () => {
       "music-aside": "音による表現。",
       "music-description":
         "ジャンルや形式にとらわれず、感情やその時々の感覚を音楽として表現。作品ごとに異なる視点や空気感を大切にしている。",
-      "music-spotify": "Spotifyで聴く",
+      "music-spotify": "Spotifyアーティストページへ",
 
       "works-title": "作品",
       "works-aside": "音楽、アイデア、表現。",
       "work-view-details": "詳細を見る ↗",
-      "work-original": "オリジナル / RYK!LE",
+      "work-original": "オリジナル作品",
 
       "track-close-label": "作品詳細を閉じる",
 
@@ -58,9 +90,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
       "back-to-top": "ページトップへ ↑",
 
-      "platform-spotify": "Spotifyで聴く",
+      "platform-spotify": "Spotifyアーティストページ",
       "platform-soundcloud": "SoundCloudで聴く",
-      "platform-youtube": "YouTubeを見る"
+      "platform-youtube": "YouTubeを見る",
+      "platform-artist": "アーティストページを見る",
+      "platform-track-page": "作品詳細ページへ"
     },
 
     en: {
@@ -70,246 +104,327 @@ document.addEventListener("DOMContentLoaded", () => {
       "nav-connect": "CONNECT",
       "hub-link": "OFFICIAL HUB",
 
-      "hero-eyebrow": "INDEPENDENT ARTIST / PRODUCER",
+      "hero-eyebrow": "Independent Artist / Producer",
       "hero-copy": "Feelings into sound.<br>Thoughts into expression.",
-      "hero-note": "感情を音に。思考を表現に。",
-      "hero-button-works": "Explore Music",
+      "hero-note": "Music as a way to express what words cannot.",
+      "hero-button-works": "Explore Works",
       "hero-button-about": "About the Artist",
 
-      "about-title": "About the Artist",
-      "about-aside": "A little about who I am.",
-      "about-statement": "Expressing my inner world<br>and emotions through music.",
+      "about-title": "About",
+      "about-aside": "A little about RYK!LE.",
+      "about-statement":
+        "Expressing inner thoughts<br>and emotions through music.",
       "about-description":
-        "RYK!LE is an independent artist whose creative work centers around music. By turning emotions, thoughts, and everyday experiences into sound, RYK!LE continues to explore a personal and evolving form of expression.",
+        "RYK!LE is an independent artist exploring personal expression through music. Emotions, thoughts, and everyday experiences are transformed into sound while searching for an individual artistic voice.",
 
       "music-title": "Music",
-      "music-aside": "Sound as a form of expression.",
+      "music-aside": "Expression through sound.",
       "music-description":
-        "Without being confined to genres or formats, RYK!LE expresses emotions and changing perspectives through sound, valuing the atmosphere and individuality of each work.",
-      "music-spotify": "Listen on Spotify",
+        "Without being confined to genres or formats, RYK!LE expresses emotions and personal impressions through music, giving each work its own perspective and atmosphere.",
+      "music-spotify": "Visit Spotify Artist Page",
 
-      "works-title": "Selected Works",
-      "works-aside": "Music, ideas and expressions.",
-      "work-view-details": "View details ↗",
-      "work-original": "ORIGINAL / RYK!LE",
+      "works-title": "Works",
+      "works-aside": "Music, ideas, and expression.",
+      "work-view-details": "View Details ↗",
+      "work-original": "Original Work",
 
       "track-close-label": "Close track details",
 
       "connect-title": "Connect",
       "connect-aside": "Find RYK!LE across platforms.",
       "connect-description":
-        "Explore music and updates across the platforms below.",
+        "Discover music and updates through the platforms below.",
 
-      "back-to-top": "BACK TO TOP ↑",
+      "back-to-top": "Back to Top ↑",
 
-      "platform-spotify": "Listen on Spotify",
+      "platform-spotify": "Spotify Artist Page",
       "platform-soundcloud": "Listen on SoundCloud",
-      "platform-youtube": "Watch on YouTube"
+      "platform-youtube": "Visit YouTube",
+      "platform-artist": "Visit Artist Page",
+      "platform-track-page": "Track Details"
     }
   };
 
 
-  /* ========================================
-     TRACK DATA
-  ======================================== */
+  /* =======================================
+     04. TRACK DATA
+  ======================================= */
 
-  const trackData = {
-
+  const tracks = {
     "no-lose": {
       title: "No Lose",
       label: "SINGLE / RYK!LE",
 
-      ja:
-        "「失うものなんてない」という想いを軸にした作品。自分自身の可能性と向き合う楽曲。",
-
-      en:
-        "A track built around the idea that there is nothing to lose. A song about facing one's own possibilities and moving forward.",
+      description: {
+        ja:
+          "「失うものなんてない」という想いを軸にした作品。自分自身の可能性と向き合う楽曲。",
+        en:
+          "A track built around the idea that there is nothing to lose. A song about facing one's own possibilities and moving forward."
+      },
 
       platforms: [
         {
-          name: "Spotify",
-          url: "https://open.spotify.com/artist/3QT5Domew29dAmnyotCjl0",
-          key: "platform-spotify"
+          type: "spotify",
+          url: SPOTIFY_ARTIST_URL
         },
         {
-          name: "SoundCloud",
-          url: "https://soundcloud.com/rykile/no-lose?in=rykile/sets/ryk-le&si=ee06eac5398c43dbbe3bf03e7f601cf6&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing",
-          key: "platform-soundcloud"
+          type: "soundcloud",
+          url:
+            "https://soundcloud.com/rykile/no-lose?in=rykile/sets/ryk-le&si=ee06eac5398c43dbbe3bf03e7f601cf6&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing"
         }
-      ]
+      ],
+
+      page: "songs/no-lose.html"
     },
+
 
     "jung-myself": {
       title: "Jung Myself",
       label: "RELEASE / RYK!LE",
 
-      ja:
-        "自分自身の内面や視点をテーマにした作品。音を通して、自分らしさや考え方を表現している。",
-
-      en:
-        "A work exploring inner thoughts, personal perspectives, and individuality through sound.",
+      description: {
+        ja:
+          "自分自身の内面や視点をテーマにした作品。音を通して、自分らしさや考え方を表現している。",
+        en:
+          "A work exploring inner thoughts, personal perspectives, and individuality through sound."
+      },
 
       platforms: [
         {
-          name: "Spotify",
-          url: "https://open.spotify.com/artist/3QT5Domew29dAmnyotCjl0",
-          key: "platform-spotify"
+          type: "spotify",
+          url: SPOTIFY_ARTIST_URL
         },
         {
-          name: "SoundCloud",
-          url: "https://soundcloud.com/rykile/jung-myself-1?in=rykile/sets/ryk-le&si=e8bab7de209e44d6b58038fa0e971cfa&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing",
-          key: "platform-soundcloud"
+          type: "soundcloud",
+          url:
+            "https://soundcloud.com/rykile/jung-myself-1?in=rykile/sets/ryk-le&si=e8bab7de209e44d6b58038fa0e971cfa&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing"
         }
-      ]
+      ],
+
+      page: "songs/jung-myself.html"
     },
+
 
     "nandemo": {
       title: "なんとでも",
       label: "ORIGINAL / RYK!LE",
 
-      ja:
-        "RYK!LEによるオリジナル作品。言葉や感情の表現を音楽へとつなげた一曲。",
-
-      en:
-        "An original work by RYK!LE, connecting personal expression, words, and emotions through music.",
+      description: {
+        ja:
+          "RYK!LEによるオリジナル作品。言葉や感情の表現を音楽へとつなげた一曲。",
+        en:
+          "An original work by RYK!LE, connecting personal expression, words, and emotions through music."
+      },
 
       platforms: [
         {
-          name: "SoundCloud",
-          url: "https://soundcloud.com/rykile/m2fyp8wew7nb?si=cdd2b2638a8f40fe9ab428eeb4e4b883&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing",
-          key: "platform-soundcloud"
+          type: "soundcloud",
+          url:
+            "https://soundcloud.com/rykile/m2fyp8wew7nb?si=cdd2b2638a8f40fe9ab428eeb4e4b883&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing"
         }
-      ]
+      ],
+
+      page: "songs/nantodemo.html"
     },
+
 
     "kouishou": {
       title: "後遺症？",
       label: "ORIGINAL / RYK!LE",
 
-      ja:
-        "RYK!LEによるオリジナル作品。感情や経験の余韻を音楽として表現している。",
-
-      en:
-        "An original work by RYK!LE, expressing the lingering echoes of emotions and experiences through sound.",
+      description: {
+        ja:
+          "RYK!LEによるオリジナル作品。感情や経験の余韻を音楽として表現している。",
+        en:
+          "An original work by RYK!LE, expressing the lingering echoes of emotions and experiences through sound."
+      },
 
       platforms: [
         {
-          name: "Spotify",
-          url: "https://open.spotify.com/artist/3QT5Domew29dAmnyotCjl0",
-          key: "platform-spotify"
+          type: "spotify",
+          url: SPOTIFY_ARTIST_URL
         },
         {
-          name: "SoundCloud",
-          url: "https://soundcloud.com/rykile/m4a?in=rykile/sets/ryk-le&si=f80ba8aa394b4ac78ad1a062df8068d1&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing",
-          key: "platform-soundcloud"
+          type: "soundcloud",
+          url:
+            "https://soundcloud.com/rykile/m4a?in=rykile/sets/ryk-le&si=f80ba8aa394b4ac78ad1a062df8068d1&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing"
         }
-      ]
+      ],
+
+      page: "songs/kouishou.html"
     },
+
 
     "child": {
       title: "CH!LD",
       label: "ORIGINAL / RYK!LE",
 
-      ja:
-        "RYK!LEによるオリジナル作品。自分の感覚や表現を音に落とし込んだ楽曲。",
-
-      en:
-        "An original work by RYK!LE, shaped by personal feelings, ideas, and musical expression.",
+      description: {
+        ja:
+          "RYK!LEによるオリジナル作品。自分の感覚や表現を音に落とし込んだ楽曲。",
+        en:
+          "An original work by RYK!LE, shaped by personal feelings, ideas, and musical expression."
+      },
 
       platforms: [
         {
-          name: "Spotify",
-          url: "https://open.spotify.com/artist/3QT5Domew29dAmnyotCjl0",
-          key: "platform-spotify"
+          type: "spotify",
+          url: SPOTIFY_ARTIST_URL
         },
         {
-          name: "SoundCloud",
-          url: "https://soundcloud.com/rykile/ch-ld?in=rykile/sets/ryk-le&si=6f71536add004971b4eb6942719d95ab&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing",
-          key: "platform-soundcloud"
+          type: "soundcloud",
+          url:
+            "https://soundcloud.com/rykile/ch-ld?in=rykile/sets/ryk-le&si=6f71536add004971b4eb6942719d95ab&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing"
         }
-      ]
+      ],
+
+      page: "songs/child.html"
     },
+
 
     "bara": {
       title: "Bara",
       label: "ORIGINAL / RYK!LE",
 
-      ja:
-        "RYK!LEによるオリジナル作品。",
-
-      en:
-        "An original work by RYK!LE.",
+      description: {
+        ja:
+          "RYK!LEによるオリジナル作品。",
+        en:
+          "An original work by RYK!LE."
+      },
 
       platforms: [
         {
-          name: "SoundCloud",
-          url: "https://soundcloud.com/rykile",
-          key: "platform-soundcloud"
+          type: "soundcloud",
+          url: SOUNDCLOUD_PROFILE_URL
         }
-      ]
-    }
+      ],
 
+      page: "songs/bara.html"
+    },
+
+
+    "boku-no-controller": {
+      title: "BokuNo_Controller",
+      label: "ORIGINAL / RYK!LE",
+
+      description: {
+        ja:
+          "RYK!LEによるオリジナル作品。",
+        en:
+          "An original work by RYK!LE."
+      },
+
+      platforms: [
+        {
+          type: "spotify",
+          url: SPOTIFY_ARTIST_URL
+        },
+        {
+          type: "soundcloud",
+          url: SOUNDCLOUD_PROFILE_URL
+        }
+      ],
+
+      page: "songs/bokuno-controller.html"
+    }
   };
 
 
-  /* ========================================
-     LANGUAGE HELPERS
-  ======================================== */
+  /* =======================================
+     05. LANGUAGE HELPERS
+  ======================================= */
 
-  let currentLanguage = getSavedLanguage();
+  let currentLanguage = getInitialLanguage();
+  let activeTrackId = null;
 
-  function getSavedLanguage() {
+
+  function getInitialLanguage() {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
+      const savedLanguage = localStorage.getItem(
+        LANGUAGE_STORAGE_KEY
+      );
 
-      return saved === "en" ? "en" : "ja";
-    } catch {
-      return "ja";
+      if (SUPPORTED_LANGUAGES.includes(savedLanguage)) {
+        return savedLanguage;
+      }
+    } catch (error) {
+      // Storage may be unavailable.
     }
+
+    return "ja";
   }
+
 
   function saveLanguage(language) {
     try {
-      localStorage.setItem(STORAGE_KEY, language);
-    } catch {
-      // Storage may be unavailable.
+      localStorage.setItem(
+        LANGUAGE_STORAGE_KEY,
+        language
+      );
+    } catch (error) {
+      // Continue without persistent storage.
     }
   }
 
-  function getTranslation(key) {
-    return translations[currentLanguage]?.[key]
-      ?? translations.ja[key]
-      ?? key;
+
+  function translate(key) {
+    return (
+      translations[currentLanguage]?.[key] ??
+      translations.ja[key] ??
+      key
+    );
   }
+
 
   function applyTranslations() {
     document.documentElement.lang = currentLanguage;
 
     document.querySelectorAll("[data-i18n]").forEach((element) => {
       const key = element.dataset.i18n;
-      const translation = getTranslation(key);
+      const translatedText = translate(key);
 
-      // Translation dictionary is authored locally.
-      element.innerHTML = translation;
+      if (translatedText !== undefined) {
+        element.innerHTML = translatedText;
+      }
     });
 
-    document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => {
-      const key = element.dataset.i18nAriaLabel;
-      element.setAttribute("aria-label", getTranslation(key));
-    });
+
+    document
+      .querySelectorAll("[data-i18n-aria-label]")
+      .forEach((element) => {
+        const key = element.dataset.i18nAriaLabel;
+
+        element.setAttribute(
+          "aria-label",
+          translate(key)
+        );
+      });
+
 
     languageButtons.forEach((button) => {
-      const isActive = button.dataset.language === currentLanguage;
+      const isActive =
+        button.dataset.language === currentLanguage;
 
       button.classList.toggle("is-active", isActive);
-      button.setAttribute("aria-pressed", String(isActive));
+
+      button.setAttribute(
+        "aria-pressed",
+        String(isActive)
+      );
     });
 
-    refreshOpenTrack();
+
+    if (activeTrackId) {
+      renderTrackDetail(activeTrackId);
+    }
   }
 
+
   function setLanguage(language) {
-    if (!translations[language]) return;
+    if (!SUPPORTED_LANGUAGES.includes(language)) {
+      return;
+    }
 
     currentLanguage = language;
 
@@ -319,28 +434,41 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 
-  /* ========================================
-     LANGUAGE MENU
-  ======================================== */
+  /* =======================================
+     06. LANGUAGE MENU
+  ======================================= */
 
   function openLanguageMenu() {
-    if (!languageSwitcher || !languageTrigger) return;
+    if (!languageSwitcher || !languageTrigger) {
+      return;
+    }
 
     languageSwitcher.classList.add("is-open");
-    languageTrigger.setAttribute("aria-expanded", "true");
+
+    languageTrigger.setAttribute(
+      "aria-expanded",
+      "true"
+    );
   }
+
 
   function closeLanguageMenu() {
-    if (!languageSwitcher || !languageTrigger) return;
+    if (!languageSwitcher || !languageTrigger) {
+      return;
+    }
 
     languageSwitcher.classList.remove("is-open");
-    languageTrigger.setAttribute("aria-expanded", "false");
+
+    languageTrigger.setAttribute(
+      "aria-expanded",
+      "false"
+    );
   }
 
-  function toggleLanguageMenu() {
-    if (!languageSwitcher) return;
 
-    const isOpen = languageSwitcher.classList.contains("is-open");
+  function toggleLanguageMenu() {
+    const isOpen =
+      languageSwitcher?.classList.contains("is-open");
 
     if (isOpen) {
       closeLanguageMenu();
@@ -349,15 +477,21 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+
   if (languageTrigger) {
-    languageTrigger.addEventListener("click", toggleLanguageMenu);
+    languageTrigger.addEventListener(
+      "click",
+      toggleLanguageMenu
+    );
   }
+
 
   languageButtons.forEach((button) => {
     button.addEventListener("click", () => {
       setLanguage(button.dataset.language);
     });
   });
+
 
   document.addEventListener("click", (event) => {
     if (
@@ -368,6 +502,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
+
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
       closeLanguageMenu();
@@ -375,141 +510,207 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
 
-  /* ========================================
-     TRACK DETAILS
-  ======================================== */
+  /* =======================================
+     07. TRACK DETAIL HELPERS
+  ======================================= */
 
-  const trackCards = document.querySelectorAll("[data-track]");
+  function createPlatformLink(platform) {
+    const anchor = document.createElement("a");
 
-  const trackDetail = document.getElementById("track-detail");
-  const trackLabel = document.getElementById("track-label");
-  const trackTitle = document.getElementById("track-title");
-  const trackDescription = document.getElementById("track-description");
-  const trackPlatforms = document.getElementById("track-platforms");
-  const trackClose = document.getElementById("track-close");
+    anchor.href = platform.url;
+    anchor.target = "_blank";
+    anchor.rel = "noopener noreferrer";
 
-  let activeTrackId = null;
 
-  function clearTrackSelection() {
-    trackCards.forEach((card) => {
-      card.classList.remove("is-active");
-      card.setAttribute("aria-expanded", "false");
-    });
+    let labelKey = "platform-artist";
+
+    if (platform.type === "spotify") {
+      labelKey = "platform-spotify";
+    }
+
+    if (platform.type === "soundcloud") {
+      labelKey = "platform-soundcloud";
+    }
+
+    if (platform.type === "youtube") {
+      labelKey = "platform-youtube";
+    }
+
+    anchor.textContent = translate(labelKey);
+
+    return anchor;
   }
 
-  function renderTrack(trackId) {
-    const track = trackData[trackId];
 
-    if (!track || !trackDetail) return;
+  function createTrackPageLink(page) {
+    const anchor = document.createElement("a");
+
+    anchor.href = page;
+    anchor.textContent = translate("platform-track-page");
+
+    return anchor;
+  }
+
+
+  function renderTrackDetail(trackId) {
+    const track = tracks[trackId];
+
+    if (!track || !trackDetail) {
+      return;
+    }
+
+    if (trackLabel) {
+      trackLabel.textContent = track.label;
+    }
+
+    if (trackTitle) {
+      trackTitle.textContent = track.title;
+    }
+
+    if (trackDescription) {
+      trackDescription.textContent =
+        track.description[currentLanguage] ??
+        track.description.ja;
+    }
+
+
+    if (trackPlatforms) {
+      trackPlatforms.replaceChildren();
+
+      track.platforms.forEach((platform) => {
+        trackPlatforms.appendChild(
+          createPlatformLink(platform)
+        );
+      });
+
+      if (track.page) {
+        trackPlatforms.appendChild(
+          createTrackPageLink(track.page)
+        );
+      }
+    }
+  }
+
+
+  /* =======================================
+     08. OPEN TRACK DETAIL
+  ======================================= */
+
+  function openTrack(trackId) {
+    const track = tracks[trackId];
+
+    if (!track || !trackDetail) {
+      return;
+    }
 
     activeTrackId = trackId;
 
-    trackLabel.textContent = track.label;
-    trackTitle.textContent = track.title;
-
-    trackDescription.textContent =
-      currentLanguage === "en" ? track.en : track.ja;
-
-    trackPlatforms.replaceChildren();
-
-    track.platforms.forEach((platform) => {
-      const link = document.createElement("a");
-
-      link.href = platform.url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-
-      link.textContent = getTranslation(platform.key);
-
-      const arrow = document.createElement("span");
-      arrow.setAttribute("aria-hidden", "true");
-      arrow.textContent = " ↗";
-
-      link.appendChild(arrow);
-      trackPlatforms.appendChild(link);
-    });
-
-    const songPagePaths = {
-      "no-lose": "songs/no-lose.html",
-      "jung-myself": "songs/jung-myself.html",
-      "nandemo": "songs/nantodemo.html",
-      "kouishou": "songs/kouishou.html",
-      "child": "songs/child.html",
-      "bara": "songs/bara.html"
-    };
-
-    const songPagePath = songPagePaths[trackId];
-
-    if (songPagePath) {
-      const songPageLink = document.createElement("a");
-      songPageLink.href = songPagePath;
-      songPageLink.className = "song-detail-page-link";
-      songPageLink.textContent = currentLanguage === "en"
-        ? "Open song page ↗"
-        : "楽曲ページを見る ↗";
-      trackPlatforms.appendChild(songPageLink);
-    }
+    renderTrackDetail(trackId);
 
     trackDetail.hidden = false;
 
-    clearTrackSelection();
+    workCards.forEach((card) => {
+      const isActive =
+        card.dataset.track === trackId;
 
-    const selectedCard = document.querySelector(
-      `[data-track="${trackId}"]`
-    );
+      card.classList.toggle(
+        "is-active",
+        isActive
+      );
 
-    if (selectedCard) {
-      selectedCard.classList.add("is-active");
-      selectedCard.setAttribute("aria-expanded", "true");
-    }
+      card.setAttribute(
+        "aria-expanded",
+        String(isActive)
+      );
+    });
   }
 
-  function closeTrackDetails() {
-    if (!trackDetail) return;
 
-    trackDetail.hidden = true;
+  /* =======================================
+     09. CLOSE TRACK DETAIL
+  ======================================= */
+
+  function closeTrackDetail(options = {}) {
+    const { restoreFocus = false } = options;
+
+    if (trackDetail) {
+      trackDetail.hidden = true;
+    }
+
     activeTrackId = null;
 
-    clearTrackSelection();
-  }
+    workCards.forEach((card) => {
+      card.classList.remove("is-active");
 
-  function refreshOpenTrack() {
-    if (activeTrackId) {
-      renderTrack(activeTrackId);
+      card.setAttribute(
+        "aria-expanded",
+        "false"
+      );
+    });
+
+    if (restoreFocus) {
+      const activeCard = document.querySelector(
+        `.work-card[data-track="${CSS.escape(
+          activeTrackId ?? ""
+        )}"]`
+      );
+
+      activeCard?.focus();
     }
   }
 
-  trackCards.forEach((card) => {
+
+  /* =======================================
+     10. WORK CARD EVENTS
+  ======================================= */
+
+  workCards.forEach((card) => {
     card.addEventListener("click", () => {
       const trackId = card.dataset.track;
 
-      if (activeTrackId === trackId) {
-        closeTrackDetails();
-      } else {
-        renderTrack(trackId);
+      if (!tracks[trackId]) {
+        return;
       }
+
+      if (activeTrackId === trackId) {
+        closeTrackDetail();
+        return;
+      }
+
+      openTrack(trackId);
+
+      trackDetail?.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+      });
     });
   });
 
+
+  /* =======================================
+     11. CLOSE BUTTON
+  ======================================= */
+
   if (trackClose) {
-    trackClose.addEventListener("click", closeTrackDetails);
+    trackClose.addEventListener("click", () => {
+      closeTrackDetail();
+    });
   }
 
 
-  /* ========================================
-     FOOTER YEAR
-  ======================================== */
-
-  const currentYear = document.getElementById("current-year");
+  /* =======================================
+     12. YEAR
+  ======================================= */
 
   if (currentYear) {
-    currentYear.textContent = new Date().getFullYear();
+    currentYear.textContent =
+      new Date().getFullYear();
   }
 
 
-  /* ========================================
-     INITIALIZE
-  ======================================== */
+  /* =======================================
+     13. INITIALIZE
+  ======================================= */
 
   applyTranslations();
 
