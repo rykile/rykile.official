@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -9,23 +10,34 @@
   <meta property="og:title" content="後遺症？ — RYK!LE">
   <meta property="og:description" content="「後遺症」という言葉をモチーフに、恐怖や挫折に囚われず、自分の意志で前へ進む姿を描いた楽曲。">
   <title>後遺症？ — RYK!LE</title>
+
   <link rel="stylesheet" href="../css/song-detail.css">
 </head>
+
 <body>
   <header class="song-header">
-    <a class="wordmark" href="../artist.html" aria-label="RYK!LE Artist">RYK<span>!</span>LE</a>
-    <a class="back-link" href="../artist.html#works">← Selected Works</a>
+    <a class="wordmark" href="../artist.html" aria-label="RYK!LE Artist">
+      RYK<span>!</span>LE
+    </a>
+    <a class="back-link" href="../artist.html#works">
+      ← Selected Works
+    </a>
   </header>
 
   <main class="song-page">
     <section class="song-hero" aria-labelledby="song-title">
       <div class="song-artwork">
-        <img src="../../../assets/artwork/kouishou.jpg" alt="後遺症？ artwork" fetchpriority="high">
+        <img
+          src="../../../assets/artwork/kouishou.jpg"
+          alt="後遺症？ artwork"
+          fetchpriority="high"
+        >
       </div>
 
       <div class="song-intro">
         <p class="eyebrow">ORIGINAL / RYK!LE</p>
         <h1 id="song-title">後遺症？</h1>
+
         <p class="song-description">
           「後遺症」という言葉をモチーフに、恐怖や挫折に囚われず、
           <br>
@@ -39,19 +51,22 @@
           <br>
           それを力に変えて突き進む意志を込めている。
         </p>
-        <a class="button button-dark"
-          href="https://soundcloud.com/rykile/m4a?in=rykile/sets/
-          ryk-le&si=f80ba8aa394b4ac78ad1a062df8068d1&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing"
+
+        <a
+          class="button button-dark"
+          href="https://soundcloud.com/rykile/m4a?in=rykile/sets/ryk-le&si=f80ba8aa394b4ac78ad1a062df8068d1&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing"
           target="_blank"
-          rel="noopener noreferrer">
+          rel="noopener noreferrer"
+        >
           Listen to the track ↗
         </a>
       </div>
     </section>
 
-        <section class="song-section lyrics-section"
-      aria-labelledby="lyrics-heading">
-      
+    <section
+      class="song-section lyrics-section"
+      aria-labelledby="lyrics-heading"
+    >
       <div class="section-heading">
         <p class="section-index">01 / LYRICS</p>
         <h2 id="lyrics-heading">Lyrics</h2>
@@ -59,8 +74,39 @@
           Words, rhythm and expression.
         </p>
       </div>
-      
-      <div id="lyrics-content" class="lyrics-content">
+
+      <div class="lyrics-view-controls" aria-label="Lyrics display mode">
+        <button
+          type="button"
+          class="view-btn"
+          id="part-mode"
+          data-view="part"
+          aria-pressed="true"
+        >
+          Part
+        </button>
+
+        <button
+          type="button"
+          class="view-btn"
+          id="full-mode"
+          data-view="full"
+          aria-pressed="false"
+        >
+          Full Lyrics
+        </button>
+      </div>
+
+      <div class="lyrics-settings">
+        <label for="part-select">Section</label>
+        <select id="part-select"></select>
+      </div>
+
+      <div
+        id="lyrics-content"
+        class="lyrics-content"
+        aria-live="polite"
+      >
         <p class="lyrics-notice">歌詞を読み込んでいます。</p>
       </div>
 
@@ -68,36 +114,53 @@
         <span id="lyrics-progress"></span>
       </div>
 
-      <div id="lyrics-content" class="lyrics-content" aria-live="polite">
-        <p>歌詞は準備中です。</p>
-      </div>
-
       <div class="lyrics-navigation" id="lyrics-navigation">
-        <button type="button" id="prev-lines" disabled>← Previous</button>
-        <span id="line-count-label">0 / 0</span>
-        <button type="button" id="next-lines" disabled>Next →</button>
-      </div>
+        <button type="button" id="prev-part" disabled>
+          ← Previous
+        </button>
 
-      <button type="button" class="view-btn" data-view="full" aria-pressed="false">View full lyrics</button>
+        <span id="part-count-label">1 / 8</span>
+
+        <button type="button" id="next-part">
+          Next →
+        </button>
+      </div>
     </section>
 
-    <section class="song-section track-info" aria-labelledby="info-heading">
+    <section
+      class="song-section track-info"
+      aria-labelledby="info-heading"
+    >
       <div class="section-heading">
         <p class="section-index">02 / INFORMATION</p>
         <h2 id="info-heading">Track Information</h2>
       </div>
 
       <dl>
-        <div><dt>Artist</dt><dd>RYK!LE</dd></div>
-        <div><dt>Title</dt><dd>後遺症？</dd></div>
-        <div><dt>Type</dt><dd>Original</dd></div>
-        <div><dt>Credits</dt><dd>Written, composed and produced by RYK!LE</dd></div>
+        <div>
+          <dt>Artist</dt>
+          <dd>RYK!LE</dd>
+        </div>
+        <div>
+          <dt>Title</dt>
+          <dd>後遺症？</dd>
+        </div>
+        <div>
+          <dt>Type</dt>
+          <dd>Original</dd>
+        </div>
+        <div>
+          <dt>Credits</dt>
+          <dd>Written, composed and produced by RYK!LE</dd>
+        </div>
       </dl>
     </section>
   </main>
 
   <footer class="song-footer">
-    <a href="../artist.html#works">← Back to Selected Works</a>
+    <a href="../artist.html#works">
+      ← Back to Selected Works
+    </a>
     <p>© <span id="current-year">2026</span> RYK!LE</p>
   </footer>
 
@@ -106,9 +169,136 @@
       id: "kouishou",
       title: "後遺症？",
       status: "Original",
-      lyrics: ["たかが後遺症","ないよ恐怖症","だだの後遺症","ないぞ恐怖症","","上げようモチベーション","上げたらGood We're fine Ay","力が湧けば爽快","あとは盛り上がるだけ","","だかが後遺症","ないよ恐怖症","だだの後遺症","結局ないで恐怖症","","上げようモチベーション","上げたらGood You're fine Ay","力が湧けば爽快","あとは盛り上がるだけや","","なんでや挫折ばっかり気にして","平均的な動作ばっかで","バカみたい自分の自由度応用","使い回しのキレが甘いやろ","","作って使いな能力才能","キタキタキタmind モチベ","どうせ死ぬならバカになりゃええ","そのついでじゃ はしゃぐぞ","","はしゃげはしゃげ 僕の脳","弾め弾め 僕の能力","ガチガチに固めよか技能","勝敗決まらん 勝敗ないっしょ","","価値に概念もクソもないよ","経験が何 今関係ねえな","そりゃ知らん そんな愚痴言い訳","めんどくさいから で辞めたん","","淡々と行動 どうぞ","過去がないと今もないよ","過去と今で頭が動揺","屑共とゴミ共抗争","","あぁ やっぱ見てらんない","何が要らんか 同じ後悔","何が欲しいか 力と爽快","後遺症 んなもん知らない","","たかが後遺症","ないよ恐怖症","されど後遺症","ないぞ恐怖症","","上げようモチベーション","上げたらGood We're fine Ay","力が湧けば爽快","あとは盛り上がるだけ","","だかが後遺症","ないよ恐怖症","されど後遺症","結局ないな恐怖症","","上げようモチベーション","上げたらGood Just I'm good Ay","力が湧けば爽快","あとは盛り上がるだけや","","なんでやhateばっかり気にして","値やレベル 変なんばっかで","バカみたい奴らの苦悩を応用","使い道の期待が無いやろ","","プレゼントじゃ 老若男女","キタキタキタ That's kind of me","結果残るなら死にゃせんで","そっから後じゃ 騒ぐぞ","","はしゃげや暴れな 僕ちゃん","上がれ走れ狂うで 僕が","葉っぱとチョコミントいらんわ","暇なん やる側なりゃいいやん","","的に定まらんから知らんわ","意味わからん思考頭にばっか","知らん知らんまじどうでもいい","めんどくさい そんなん知らない","","過去とか引きずり妄想","でもさ まだまだ頭が平常","多分未だにならない真っ白","誰が言える この世にいないよ","","革命がただ起こしたい","何が要らんか 同じ後悔","何が欲しいか 力と爽快","後遺症 んなもん要らない"]
+
+      sections: [
+        {
+          title: "Hook 1",
+          lines: [
+            "たかが後遺症",
+            "ないよ恐怖症",
+            "だだの後遺症",
+            "ないぞ恐怖症",
+            "",
+            "上げようモチベーション",
+            "上げたらGood We're fine Ay",
+            "力が湧けば爽快",
+            "あとは盛り上がるだけ",
+            "",
+            "だかが後遺症",
+            "ないよ恐怖症",
+            "だだの後遺症",
+            "結局ないで恐怖症",
+            "",
+            "上げようモチベーション",
+            "上げたらGood You're fine Ay",
+            "力が湧けば爽快",
+            "あとは盛り上がるだけや"
+          ]
+        },
+
+        {
+          title: "Verse 1",
+          lines: [
+            "なんでや挫折ばっかり気にして",
+            "平均的な動作ばっかで",
+            "バカみたい自分の自由度応用",
+            "使い回しのキレが甘いやろ",
+            "",
+            "作って使いな能力才能",
+            "キタキタキタmind モチベ",
+            "どうせ死ぬならバカになりゃええ",
+            "そのついでじゃ はしゃぐぞ",
+            "",
+            "はしゃげはしゃげ 僕の脳",
+            "弾め弾め 僕の能力",
+            "ガチガチに固めよか技能",
+            "勝敗決まらん 勝敗ないっしょ",
+            "",
+            "価値に概念もクソもないよ",
+            "経験が何 今関係ねえな",
+            "そりゃ知らん そんな愚痴言い訳",
+            "めんどくさいから で辞めたん",
+            "",
+            "淡々と行動 どうぞ",
+            "過去がないと今もないよ",
+            "過去と今で頭が動揺",
+            "屑共とゴミ共抗争",
+            "",
+            "あぁ やっぱ見てらんない",
+            "何が要らんか 同じ後悔",
+            "何が欲しいか 力と爽快",
+            "後遺症 んなもん知らない"
+          ]
+        },
+
+        {
+          title: "Chorus",
+          lines: [
+            "たかが後遺症",
+            "ないよ恐怖症",
+            "されど後遺症",
+            "ないぞ恐怖症",
+            "",
+            "上げようモチベーション",
+            "上げたらGood We're fine Ay",
+            "力が湧けば爽快",
+            "あとは盛り上がるだけ",
+            "",
+            "だかが後遺症",
+            "ないよ恐怖症",
+            "されど後遺症",
+            "結局ないな恐怖症",
+            "",
+            "上げようモチベーション",
+            "上げたらGood Just I'm good Ay",
+            "力が湧けば爽快",
+            "あとは盛り上がるだけや"
+          ]
+        },
+
+        {
+          title: "Verse 2",
+          lines: [
+            "なんでやhateばっかり気にして",
+            "値やレベル 変なんばっかで",
+            "バカみたい奴らの苦悩を応用",
+            "使い道の期待が無いやろ",
+            "",
+            "プレゼントじゃ 老若男女",
+            "キタキタキタ That's kind of me",
+            "結果残るなら死にゃせんで",
+            "そっから後じゃ 騒ぐぞ",
+            "",
+            "はしゃげや暴れな 僕ちゃん",
+            "上がれ走れ狂うで 僕が",
+            "葉っぱとチョコミントいらんわ",
+            "暇なん やる側なりゃいいやん",
+            "",
+            "的に定まらんから知らんわ",
+            "意味わからん思考頭にばっか",
+            "知らん知らんまじどうでもいい",
+            "めんどくさい そんなん知らない"
+          ]
+        },
+
+        {
+          title: "Bridge",
+          lines: [
+            "過去とか引きずり妄想",
+            "でもさ まだまだ頭が平常",
+            "多分未だにならない真っ白",
+            "誰が言える この世にいないよ",
+            "",
+            "革命がただ起こしたい",
+            "何が要らんか 同じ後悔",
+            "何が欲しいか 力と爽快",
+            "後遺症 んなもん要らない"
+          ]
+        }
+      ]
     };
   </script>
+
   <script src="../js/lyrics-view.js" defer></script>
 </body>
 </html>
