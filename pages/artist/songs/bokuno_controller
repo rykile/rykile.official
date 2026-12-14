@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f3ef">
 
@@ -24,45 +24,52 @@
 
 <body>
 
-  <main class="song-detail">
+  <main class="song-page">
 
+    <!-- Navigation -->
+    <nav class="song-nav">
+      <a href="../artist.html">Artist</a>
+      <a href="../artist.html#works">Works</a>
+    </nav>
+
+
+    <!-- Header -->
     <header class="song-header">
-      <a href="../artist.html" class="back-link">
-        ← Artist
-      </a>
 
       <p class="song-status">Original</p>
 
-      <h1>BokuNo_Controller</h1>
+      <h1 id="song-title">BokuNo_Controller</h1>
 
       <p class="song-artist">RYK!LE</p>
+
+      <p class="song-description">
+        楽曲紹介文は後日追加予定。
+      </p>
+
     </header>
 
 
-    <section class="song-information">
+    <!-- Artwork -->
+    <section class="song-artwork">
 
-      <div class="song-artwork">
-        <!-- Artwork is not specified yet -->
-      </div>
-
-      <div class="song-description">
-        <h2>About</h2>
-
-        <p>
-          楽曲紹介文は後から追加できます。
-        </p>
-      </div>
+      <img
+        src="../../assets/artwork/bokuno-controller.jpg"
+        alt="BokuNo_Controller artwork"
+        loading="lazy"
+      >
 
     </section>
 
 
+    <!-- Lyrics -->
     <section class="lyrics-section">
 
-      <header class="lyrics-header">
+      <header class="section-header">
         <h2>Lyrics</h2>
       </header>
 
 
+      <!-- View Mode -->
       <div class="lyrics-view-controls">
 
         <button
@@ -85,6 +92,7 @@
       </div>
 
 
+      <!-- Section Selection -->
       <div class="lyrics-settings">
 
         <label for="part-select">
@@ -96,21 +104,24 @@
       </div>
 
 
+      <!-- Progress -->
       <div
-        class="lyrics-progress"
         id="lyrics-progress"
+        class="lyrics-progress"
       ></div>
 
 
+      <!-- Lyrics Content -->
       <div
-        class="lyrics-content"
         id="lyrics-content"
+        class="lyrics-content"
       ></div>
 
 
+      <!-- Navigation -->
       <div
-        class="lyrics-navigation"
         id="lyrics-navigation"
+        class="lyrics-navigation"
       >
 
         <button
@@ -134,18 +145,61 @@
     </section>
 
 
-    <section class="song-links">
-      <!-- Streaming link can be added later -->
+    <!-- Information -->
+    <section class="song-information">
+
+      <header class="section-header">
+        <h2>About</h2>
+      </header>
+
+      <p>
+        楽曲紹介文は後日掲載予定。
+      </p>
+
     </section>
 
 
+    <!-- Credits -->
+    <section class="song-credits">
+
+      <header class="section-header">
+        <h2>Credits</h2>
+      </header>
+
+      <p>Artist : RYK!LE</p>
+
+    </section>
+
+
+    <!-- Listen -->
+    <section class="song-listen">
+
+      <header class="section-header">
+        <h2>Listen</h2>
+      </header>
+
+      <p>
+        配信リンクは後日追加予定。
+      </p>
+
+    </section>
+
+
+    <!-- Footer -->
     <footer class="song-footer">
+
+      <a href="../artist.html">
+        Back to Artist
+      </a>
+
       <p>© 2026 RYK!LE</p>
+
     </footer>
 
   </main>
 
 
+  <!-- Lyrics Data -->
   <script>
     window.SONG_PAGE = {
       id: "boku-no-controller",
