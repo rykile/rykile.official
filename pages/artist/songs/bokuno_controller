@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ef">
+
+  <meta
+    name="description"
+    content="BokuNo_Controller — RYK!LE"
+  >
+
+  <meta property="og:type" content="music.song">
+  <meta property="og:title" content="BokuNo_Controller — RYK!LE">
+  <meta
+    property="og:description"
+    content="RYK!LE Official Music"
+  >
+
+  <title>BokuNo_Controller — RYK!LE</title>
+
+  <link rel="stylesheet" href="../css/song-detail.css">
+</head>
+
+<body>
+
+  <main class="song-detail">
+
+    <header class="song-header">
+      <a href="../artist.html" class="back-link">
+        ← Artist
+      </a>
+
+      <p class="song-status">Original</p>
+
+      <h1>BokuNo_Controller</h1>
+
+      <p class="song-artist">RYK!LE</p>
+    </header>
+
+
+    <section class="song-information">
+
+      <div class="song-artwork">
+        <!-- Artwork is not specified yet -->
+      </div>
+
+      <div class="song-description">
+        <h2>About</h2>
+
+        <p>
+          楽曲紹介文は後から追加できます。
+        </p>
+      </div>
+
+    </section>
+
+
+    <section class="lyrics-section">
+
+      <header class="lyrics-header">
+        <h2>Lyrics</h2>
+      </header>
+
+
+      <div class="lyrics-view-controls">
+
+        <button
+          type="button"
+          id="part-mode"
+          data-view="part"
+          class="active"
+        >
+          Part
+        </button>
+
+        <button
+          type="button"
+          id="full-mode"
+          data-view="full"
+        >
+          Full Lyrics
+        </button>
+
+      </div>
+
+
+      <div class="lyrics-settings">
+
+        <label for="part-select">
+          Section
+        </label>
+
+        <select id="part-select"></select>
+
+      </div>
+
+
+      <div
+        class="lyrics-progress"
+        id="lyrics-progress"
+      ></div>
+
+
+      <div
+        class="lyrics-content"
+        id="lyrics-content"
+      ></div>
+
+
+      <div
+        class="lyrics-navigation"
+        id="lyrics-navigation"
+      >
+
+        <button
+          type="button"
+          id="prev-part"
+        >
+          ← Previous
+        </button>
+
+        <span id="part-count-label"></span>
+
+        <button
+          type="button"
+          id="next-part"
+        >
+          Next →
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <section class="song-links">
+      <!-- Streaming link can be added later -->
+    </section>
+
+
+    <footer class="song-footer">
+      <p>© 2026 RYK!LE</p>
+    </footer>
+
+  </main>
+
+
+  <script>
+    window.SONG_PAGE = {
+      id: "boku-no-controller",
+      title: "BokuNo_Controller",
+      status: "Original",
+
+      sections: [
+
+        {
+          title: "Verse 1",
+          lines: [
+            "僕自身って誰？",
+            "誰のお陰で存在して、存在の意味が分からねえ。",
+            "早くとりま教えて！",
+            "無知だなぁ、僕の構造",
+            "嫌だなぁ、意味のため",
+            "色々、考えて。",
+            "今日もやっぱダメだね。"
+          ]
+        },
+
+        {
+          title: "Pre-Chorus 1",
+          lines: [
+            "思考回路回らないね？",
+            "何もかもが分からないね？",
+            "僕、何がどうやって、",
+            "動力源が何だって？",
+            "知らないよ、何も。",
+            "聞くなよ、僕無知だろ。",
+            "何を君は知れるの。",
+            "そんなことは聞くなよ。"
+          ]
+        },
+
+        {
+          title: "Verse 2",
+          lines: [
+            "ねぇねぇ。僕は、少年B",
+            "困り事を聞いてもいい？",
+            "あー、そんなことか",
+            "分かったから喚くな？",
+            "存在っていう概念",
+            "ややこしいよな、分かるよ。",
+            "物理的に考えみ、神人間以下なり。"
+          ]
+        },
+
+        {
+          title: "Chorus 1",
+          lines: [
+            "僕自身って誰？",
+            "誰のお陰で存在して、存在の意味が分からねえ。",
+            "早くとりま教えて！",
+            "理不尽だよなぁ、結局。嗚呼、神がな。",
+            "僕の言動唐突？ごめんなさい皆様。"
+          ]
+        },
+
+        {
+          title: "Verse 3",
+          lines: [
+            "んな事、唐突もクソもないよ。分かるだろ？",
+            "僕に説明しろって？僕がやるかそんなこと。",
+            "自分の頭でそれくらい、できないか。",
+            "僕が例えりゃ君のコントローラーは君だよ。"
+          ]
+        },
+
+        {
+          title: "Verse 4",
+          lines: [
+            "僕自身は何を？",
+            "誰のお陰で行動を、動作の原が分からねえ。",
+            "まじで早く教えて！",
+            "無知だなぁ、僕の構造",
+            "嫌だなぁ、意味のため",
+            "色々、考えて。",
+            "今日もやっぱダメだね。"
+          ]
+        },
+
+        {
+          title: "Pre-Chorus 2",
+          lines: [
+            "何もかもが分からないね？",
+            "思考の原は？知らねえ。",
+            "僕、何がどうやって、",
+            "動力源が何だって？",
+            "知らないよ、何も。",
+            "僕はきっと知れるの。",
+            "それはもう、分かるよ！",
+            "自分でもう考えるよ"
+          ]
+        },
+
+        {
+          title: "Verse 5",
+          lines: [
+            "ねぇねぇ。僕は、少年B",
+            "分かった事を聞いてもいい？",
+            "あー、そんな感じか",
+            "良かったな結果",
+            "存在っていう概念",
+            "ややこしいよな、分かるよ。",
+            "物理的に考えみ、神人間以下なり。"
+          ]
+        },
+
+        {
+          title: "Outro",
+          lines: [
+            "だろ？。僕に簡単なことで単純に聞くくらいじゃ、",
+            "僕が逆に困るだろ、うん、笑わせるな。",
+            "淡々と簡単に邪魔を退かす、(退かす)",
+            "それだけでまじFeel so good. Feel so good.(Good.)",
+            "",
+            "解放感結構最高！",
+            "自分の気分、価値。",
+            "何故か鬱だったね自称。",
+            "今は気分まじ超快晴！",
+            "馬鹿みたいだな、固定概念ばっか。(ばっか)",
+            "僕の支配者まじで要らんな(要らんな)"
+          ]
+        }
+
+      ]
+    };
+  </script>
+
+  <script src="../js/lyrics-view.js"></script>
+
+</body>
+</html>
