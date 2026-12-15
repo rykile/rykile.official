@@ -76,7 +76,7 @@ button {
 ---------------------------------------- */
 
 header {
-  height: var(--header);
+  height: var(--header-height);
   position: sticky;
   top: 0;
   z-index: 10;
@@ -530,7 +530,7 @@ footer {
    12. SCROLL ANIMATION
 ---------------------------------------- */
 
-.reveal {
+.js .reveal {
   opacity: 0;
   transform: translateY(20px);
 
@@ -539,7 +539,7 @@ footer {
     transform .7s;
 }
 
-.reveal.visible {
+.js .reveal.visible {
   opacity: 1;
   transform: none;
 }
@@ -563,7 +563,7 @@ button:focus-visible {
 @media (max-width: 760px) {
 
   :root {
-    --header: 66px;
+    --header-height: 66px;
   }
 
   .wrap {
@@ -575,10 +575,21 @@ button:focus-visible {
   }
 
   nav {
+    flex: 1;
+    min-width: 0;
+    margin-left: auto;
     gap: 12px;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+
+  nav::-webkit-scrollbar {
+    display: none;
   }
 
   nav a {
+    flex: 0 0 auto;
     font-size: .56rem;
     letter-spacing: .05em;
   }
@@ -704,7 +715,7 @@ button:focus-visible {
     transition-duration: .01ms !important;
   }
 
-  .reveal {
+  .js .reveal {
     opacity: 1;
     transform: none;
   }
