@@ -721,3 +721,406 @@ button:focus-visible {
   }
 
 }
+
+/* ========================================
+   17. HOMEPAGE POLISH — ARTIST-LEVEL FINISH
+======================================== */
+
+:root {
+  --content-width: 1160px;
+  --header-height: 82px;
+  --radius-card: 16px;
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+}
+
+html {
+  scroll-padding-top: calc(var(--header-height) + 20px);
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: .015em;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+header {
+  height: var(--header-height);
+  box-shadow: 0 4px 24px rgba(23, 22, 25, .025);
+}
+
+.brand {
+  font-size: 1.18rem;
+  letter-spacing: -.055em;
+}
+
+nav a {
+  position: relative;
+  padding: 8px 0;
+  transition: color .25s ease;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 1px;
+  width: 0;
+  height: 1px;
+  background: var(--purple);
+  transition: width .3s var(--ease-out);
+}
+
+nav a:hover::after,
+nav a:focus-visible::after {
+  width: 100%;
+}
+
+.lang {
+  transition: background .25s ease, border-color .25s ease, color .25s ease;
+}
+
+.lang:hover {
+  background: #fff;
+  border-color: var(--accent);
+}
+
+/* Hero: stronger editorial hierarchy and more intentional image framing */
+.hero {
+  padding: clamp(76px, 9vw, 126px) 0 clamp(92px, 10vw, 138px);
+}
+
+.hero-grid {
+  grid-template-columns: minmax(0, 1.05fr) minmax(320px, .85fr);
+  gap: clamp(48px, 8vw, 112px);
+}
+
+.hero-grid > .reveal:first-child {
+  max-width: 650px;
+}
+
+.kicker,
+.section-kicker {
+  font-size: .7rem;
+  letter-spacing: .22em;
+}
+
+h1 {
+  font-size: clamp(5.4rem, 10.8vw, 10.8rem);
+  margin: 30px 0 28px;
+  letter-spacing: -.105em;
+}
+
+.lead {
+  max-width: 590px;
+  font-size: clamp(1rem, 1.45vw, 1.22rem);
+  line-height: 2;
+  letter-spacing: .005em;
+}
+
+.photo-wrap {
+  max-width: 490px;
+  isolation: isolate;
+}
+
+.photo-wrap::before {
+  inset: 22px -22px -22px 22px;
+  border-color: rgba(118, 82, 200, .62);
+}
+
+.photo {
+  display: block;
+  aspect-ratio: 4 / 5;
+  object-position: center 38%;
+  filter: saturate(.82) contrast(1.035);
+  box-shadow: 0 24px 70px rgba(25, 20, 32, .09);
+}
+
+.photo-label {
+  left: -18px;
+  bottom: 30px;
+  padding: 13px 18px;
+  box-shadow: 0 8px 24px rgba(118, 82, 200, .18);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 34px;
+}
+
+.button {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 0 22px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+  transition: transform .25s var(--ease-out), background .25s ease, color .25s ease, border-color .25s ease;
+}
+
+.button:hover {
+  transform: translateY(-3px);
+}
+
+.button-dark {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.button-dark:hover {
+  background: var(--purple);
+}
+
+.button-outline {
+  border-color: var(--line);
+  background: transparent;
+}
+
+.button-outline:hover {
+  border-color: var(--accent);
+  background: #fff;
+}
+
+.scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 66px;
+  opacity: .78;
+}
+
+/* Section rhythm */
+section.content {
+  padding: clamp(88px, 10vw, 138px) 0;
+}
+
+.section-head {
+  align-items: end;
+  margin-bottom: clamp(42px, 5vw, 66px);
+}
+
+.section-title {
+  font-size: clamp(3.2rem, 6.6vw, 6.5rem);
+  letter-spacing: -.085em;
+}
+
+.index {
+  padding-bottom: 7px;
+}
+
+/* Profile copy: deliberate editorial split */
+.about-grid {
+  grid-template-columns: minmax(180px, .72fr) minmax(0, 1.28fr);
+  gap: clamp(52px, 9vw, 132px);
+}
+
+.aside {
+  max-width: 310px;
+  font-size: .82rem;
+  line-height: 2.05;
+}
+
+.about-copy p {
+  font-size: clamp(1.02rem, 1.55vw, 1.24rem);
+  line-height: 2.05;
+}
+
+/* Activity cards become tactile, calm portfolio tiles */
+.activities {
+  gap: 18px;
+}
+
+.activity {
+  min-height: 258px;
+  padding: clamp(24px, 3vw, 36px);
+  border: 1px solid rgba(222, 219, 224, .8);
+  border-radius: var(--radius-card);
+  background: linear-gradient(145deg, #f0eeea, #ebe9e5);
+  transition: transform .35s var(--ease-out), background .3s ease, border-color .3s ease, box-shadow .35s ease;
+}
+
+.activity:hover {
+  transform: translateY(-6px);
+  background: #f7f3fb;
+  border-color: #c9b9e5;
+  box-shadow: 0 18px 42px rgba(45, 33, 66, .07);
+}
+
+.activity h3 {
+  font-size: clamp(2.15rem, 3.7vw, 3.55rem);
+  letter-spacing: -.075em;
+}
+
+.activity p {
+  max-width: 480px;
+  line-height: 1.95;
+}
+
+/* Thought section: retain its contrast, refine typography and CTA */
+.dark {
+  background:
+    radial-gradient(ellipse at 12% 80%, rgba(118, 82, 200, .10), transparent 38%),
+    var(--ink);
+}
+
+.thought-grid {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  gap: clamp(48px, 8vw, 112px);
+}
+
+.thought-title {
+  font-size: clamp(3.4rem, 7.6vw, 7.4rem);
+  line-height: .91;
+}
+
+.thought-copy p {
+  line-height: 2.15;
+}
+
+/* Links as polished interaction surfaces */
+.links {
+  gap: 14px;
+}
+
+.link-card {
+  min-height: 132px;
+  padding: 28px 30px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .18);
+  transition: transform .3s var(--ease-out), background .25s ease, border-color .25s ease, box-shadow .3s ease;
+}
+
+.link-card:hover {
+  transform: translateY(-4px);
+  background: #fff;
+  border-color: #c5b5e6;
+  box-shadow: 0 14px 34px rgba(35, 28, 48, .06);
+}
+
+.link-name {
+  font-size: 1.5rem;
+}
+
+.arrow {
+  transition: transform .25s var(--ease-out);
+}
+
+.link-card:hover .arrow {
+  transform: translate(3px, -3px);
+}
+
+footer {
+  padding: 34px 0 44px;
+}
+
+/* Responsive refinements */
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, .8fr);
+    gap: 42px;
+  }
+
+  h1 {
+    font-size: clamp(4.8rem, 11vw, 8rem);
+  }
+
+  .about-grid {
+    gap: 48px;
+  }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --header-height: 68px;
+  }
+
+  .hero {
+    padding: 58px 0 84px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 46px;
+  }
+
+  h1 {
+    font-size: clamp(5rem, 18vw, 8.2rem);
+  }
+
+  .hero-grid > .reveal:first-child {
+    max-width: none;
+  }
+
+  .photo-wrap {
+    width: min(82%, 420px);
+    max-width: 420px;
+  }
+
+  .hero-actions {
+    margin-top: 28px;
+  }
+
+  .scroll {
+    margin-top: 52px;
+  }
+
+  section.content {
+    padding: 78px 0;
+  }
+
+  .about-grid,
+  .thought-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .thought-title {
+    font-size: clamp(3.8rem, 13vw, 6.2rem);
+  }
+
+  .activity {
+    min-height: 225px;
+  }
+}
+
+@media (max-width: 430px) {
+  .hero-actions {
+    align-items: stretch;
+  }
+
+  .button {
+    min-height: 46px;
+    padding-inline: 17px;
+    font-size: .66rem;
+  }
+
+  .section-head {
+    align-items: flex-start;
+  }
+
+  .index {
+    max-width: 100px;
+    text-align: right;
+    line-height: 1.6;
+  }
+
+  .activity {
+    border-radius: 13px;
+  }
+
+  .link-card {
+    min-height: 108px;
+    padding: 22px;
+  }
+}
