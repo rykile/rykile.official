@@ -4,110 +4,74 @@
 ======================================== */
 
 (() => {
+  "use strict";
 
-  /* --------------------------------------
-     01. LANGUAGE SWITCHING
-  -------------------------------------- */
+  const root = document.documentElement;
+  root.classList.add("js");
 
+  /* LANGUAGE SWITCHING */
+  const button = document.getElementById("lang");
+  const nodes = document.querySelectorAll("[data-ja][data-en]");
   let lang = "ja";
 
-  const button = document.getElementById("lang");
-
-  const nodes = document.querySelectorAll(
-    "[data-ja][data-en]"
-  );
-
-
-  function setLang(next) {
-
+  function setLang(next, persist = true) {
     lang = next;
-
-    document.documentElement.lang = next;
+    root.lang = next;
 
     nodes.forEach((el) => {
-
-      el.innerHTML = el.dataset[next];
-
+      // Translation strings are authored locally in this page's data attributes.
+      el.innerHTML = el.dataset[next] || el.dataset.ja || "";
     });
 
-    button.textContent =
-      next === "ja" ? "EN / JP" : "JP / EN";
+    if (button) {
+      button.textContent = next === "ja" ? "EN / JP" : "JP / EN";
+      button.setAttribute(
+        "aria-label",
+        next === "ja" ? "Switch to English" : "日本語に切り替え"
+      );
+      button.setAttribute("aria-pressed", String(next === "en"));
+    }
 
-    button.setAttribute(
-      "aria-label",
-      next === "ja"
-        ? "Switch to English"
-        : "日本語に切り替え"
-    );
-
-  }
-
-
-  button.addEventListener("click", () => {
-
-    setLang(lang === "ja" ? "en" : "ja");
-
-  });
-
-
-  // Initial language
-  setLang("ja");
-
-
-  /* --------------------------------------
-     02. SCROLL REVEAL ANIMATION
-  -------------------------------------- */
-
-  const items = document.querySelectorAll(".reveal");
-
-
-  if (
-    "IntersectionObserver" in window &&
-    !window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches
-  ) {
-
-    const observer = new IntersectionObserver(
-
-      (entries, obs) => {
-
-        entries.forEach((entry) => {
-
-          if (entry.isIntersecting) {
-
-            entry.target.classList.add("visible");
-
-            obs.unobserve(entry.target);
-
-          }
-
-        });
-
-      },
-
-      {
-        threshold: 0.12
+    if (persist) {
+      try {
+        localStorage.setItem("rykile-language", next);
+      } catch (_) {
+        // Language switching still works when storage is unavailable.
       }
-
-    );
-
-
-    items.forEach((item) => {
-
-      observer.observe(item);
-
-    });
-
-  } else {
-
-    items.forEach((item) => {
-
-      item.classList.add("visible");
-
-    });
-
+    }
   }
 
+  let savedLang = "ja";
+  try {
+    const stored = localStorage.getItem("rykile-language");
+    if (stored === "en" || stored === "ja") savedLang = stored;
+  } catch (_) {
+    // Use Japanese as the default when storage is unavailable.
+  }
 
+  if (button) {
+    button.addEventListener("click", () => {
+      setLang(lang === "ja" ? "en" : "ja");
+    });
+  }
+  setLang(savedLang, false);
+
+  /* SCROLL REVEAL */
+  const items = document.querySelectorAll(".reveal");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    items.forEach((item) => observer.observe(item));
+  } else {
+    items.forEach((item) => item.classList.add("visible"));
+  }
 })();
